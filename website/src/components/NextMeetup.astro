@@ -1,8 +1,17 @@
 ---
-import { links, nextMeetup } from '../config';
+import { links } from '../config';
+import { meetupToShow } from '../data/events';
 
+// Filled from Luma's iCal feed at build time (see scripts/fetch-events.mjs).
+// The daily scheduled rebuild keeps it current. Shows the next meetup; if none is scheduled,
+// the last one (as "Last meetup"); if that was long ago, a "no meetup scheduled" card.
+// Without an upcoming event the button goes to the newsletter signup below, not to Luma:
+// following a Luma calendar doesn't notify people about new events.
 const tz = 'Europe/London';
-const event = nextMeetup;
+const shown = meetupToShow();
+const event = shown?.event;
+const upcoming = shown?.upcoming ?? false;
+const label = event && !upcoming ? 'Last event' : 'Next event';
 const fmt = (opts: Intl.DateTimeFormatOptions) =>
   event ? new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...opts }).format(event.start) : '';
 
@@ -11,14 +20,15 @@ const day = fmt({ day: 'numeric' });
 const weekday = fmt({ weekday: 'long' });
 const time = fmt({ hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '').toLowerCase();
 const isoDate = event?.start.toISOString();
+const where = event?.venue ? event.venue : 'Online';
 ---
 
-<section aria-label="Next meetup" class="next-meetup container">
+<section aria-label={label} class="next-meetup container">
   <div class="card">
     <div class="info">
       {
         event ? (
-          <time class="date" datetime={isoDate}>
+          <time class:list={['date', { past: !upcoming }]} datetime={isoDate}>
             <span class="month">{month}</span>
             <span class="day">{day}</span>
           </time>
@@ -32,27 +42,40 @@ const isoDate = event?.start.toISOString();
         )
       }
       <div class="text">
-        <span class="label">Next meetup</span>
+        <span class="label">{label}</span>
         {
-          event ? (
+          event && upcoming ? (
             <>
               <span class="name">{event.name}</span>
               <span class="meta">
-                {weekday} · {time} · {event.venue}, London
+                {weekday} · {time} · {where}
               </span>
+            </>
+          ) : event ? (
+            <>
+              <a class="name" href={event.url ?? links.luma}>{event.name}</a>
+              <span class="meta">Next date coming soon. Join our mailing list to hear about it first.</span>
             </>
           ) : (
             <>
-              <span class="name">New dates coming soon</span>
-              <span class="meta">We meet every month. Follow us on Luma to hear first.</span>
+              <span class="name">No meetup scheduled yet</span>
+              <span class="meta">We meet every month. Join our mailing list to hear about the next one.</span>
             </>
           )
         }
       </div>
     </div>
-    <a href={event?.url ?? links.luma} class="btn btn-primary">
-      {event ? 'Register on Luma' : 'See events on Luma'}
-    </a>
+    {
+      event && upcoming ? (
+        <a href={event.url ?? links.luma} class="btn btn-primary">
+          Register on Luma
+        </a>
+      ) : (
+        <a href="#newsletter" class="btn btn-primary">
+          Get notified
+        </a>
+      )
+    }
   </div>
 </section>
 
@@ -98,6 +121,10 @@ const isoDate = event?.start.toISOString();
     line-height: 1;
   }
 
+  .date.past {
+    background: var(--surface-strong);
+  }
+
   .month {
     font-size: 12px;
     font-weight: 700;
@@ -129,6 +156,17 @@ const isoDate = event?.start.toISOString();
     font-family: var(--font-heading);
     font-size: 22px;
     font-weight: 700;
+  }
+
+  a.name {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  a.name:hover {
+    color: var(--link);
   }
 
   .meta {

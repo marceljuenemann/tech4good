@@ -25,23 +25,6 @@ export const formEndpoint = '#todo-form-endpoint';
 // TODO: the newsletter provider's embedded-form signup address.
 export const newsletterEndpoint = '#todo-newsletter';
 
-/**
- * Next meetup. Will come from Luma's iCal feed at build time.
- * Set to null to see the "nothing scheduled" fallback.
- * TODO: replace this sample with the iCal integration.
- */
-export const nextMeetup: null | {
-  start: Date;
-  name: string;
-  venue: string;
-  url: string;
-} = {
-  start: new Date('2026-12-10T18:30:00Z'),
-  name: '[EVENT NAME]',
-  venue: '[VENUE]',
-  url: 'https://luma.com/tech-for-good',
-};
-
 /** Prefix an in-site path with the configured base (needed if hosted under a sub-path). */
 export function url(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');

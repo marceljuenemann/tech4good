@@ -30,7 +30,7 @@ A simple, fast, mostly static website for a volunteer-run London community. Its 
 2. **Hero:** Big Ben logo, H1 "Tech for Good Community **London**" ("London" in yellow), one-line intro, CTAs "See upcoming events" (→ Luma) and "How can we help?" (→ `#help`). A photo carousel fills the right ~62% of the hero, fading into the navy background.
 3. **Next meetup card** overlapping the bottom of the hero: date badge, event name, time/venue, "Register on Luma". Should come from Luma, not be hard-coded (see Integrations).
 4. **"How can we help?"** (`#help`): six cards linking to Careers, Build your idea, Funding, Community, Resources, Something else. Each has an inline stroke icon in a navy square.
-5. **Newsletter band** (navy): "One email a month", email field + Subscribe.
+5. **Newsletter band** (navy): "Stay in the loop", email field + Subscribe. Don't promise a fixed frequency: emails go out ad hoc.
 6. **About teaser:** founding-story snippet + "Read our story", and a "Support the community" card with an Open Collective button.
 7. **Footer.**
 

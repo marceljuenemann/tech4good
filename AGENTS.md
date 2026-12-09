@@ -13,7 +13,7 @@ A simple, fast, mostly static website for a volunteer-run London community. Its 
 
 **Status:** first front-end version built in `website/` (all eight pages, no backend yet). The design is a first draft, and more changes are expected.
 
-Commands (run in `website/`): `npm run dev` (local server), `npm run build` (output in `website/dist/`), `npm run check` (type check).
+Commands (run in `website/`): `npm run dev` (local server), `npm run build` (output in `website/dist/`), `npm run check` (type check), `npm run events` (refresh the Luma events).
 
 ## Design references
 
@@ -34,7 +34,7 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 | Events | Next-meetup card generated **at build time from Luma's public iCal feed**. No Luma API (it needs a paid plan). |
 | Forms | Plain HTML `<form method="post">` to a **small PHP script on Marcel's existing web host**. It emails Marcel, then redirects to a thank-you or error page. Works without JavaScript. |
 | Spam | Hidden spam-trap (honeypot) field on every form. Add Cloudflare Turnstile only if spam gets through. |
-| Newsletter | The provider's **public embedded-form signup address**, posted to directly from HTML. No API key in the site. The provider handles double opt-in. Provider not chosen yet (e.g. Buttondown, Mailchimp, Brevo). |
+| Newsletter | The provider's **public embedded-form signup address**, posted to directly from HTML. No API key in the site. The provider handles double opt-in. Our own mailing list, **not Luma's newsletters**: we own the list and the consent, and Luma's weekly send limit is kept for event invites. Provider not chosen yet (e.g. Buttondown, Mailchimp, Brevo). |
 | Fonts | **Self-hosted** (e.g. Fontsource): Quicksand 600/700 and Inter 400–700. No Google Fonts CDN, for privacy and speed. |
 | Analytics | None for now. If added, use something cookie-free (e.g. Plausible). |
 | Form handling | Marcel answers every form himself for now. Don't build routing, queues or a CRM; optimise only if volume grows. |
@@ -44,14 +44,16 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 ```
 website/                     # the Astro site
   src/
-    config.ts                # links, placeholders (marked TODO), form/newsletter endpoints, sample next meetup, url() helper
+    config.ts                # links, placeholders (marked TODO), form/newsletter endpoints, url() helper
     assets/                  # logo, wordmark logo, carousel photos (optimised at build time)
     components/              # Logo, Header, Footer, Hero (carousel), NextMeetup, PageIntro, LinkList, FormShell
     layouts/BaseLayout.astro # <head>, skip link, header, footer
     pages/                   # index, careers, build, funding, community, contact, resources, about
     data/photos.ts           # carousel photos + alt text (any number)
+    data/events.ts           # reads events.json (generated, gitignored) and picks the next meetup
     data/resources.ts        # TEMPORARY copy of the mockup data; replace with resources.yaml
     styles/global.css        # tokens (CSS custom properties), base styles, buttons, form styles
+  scripts/fetch-events.mjs   # Luma iCal feed → src/data/events.json
 backend/forms.php            # planned: deployed separately to the PHP host, not to GitHub Pages
 .github/workflows/           # planned: build + deploy on push, daily scheduled rebuild
 ```
@@ -98,7 +100,10 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 
 - **Header:** sticky. On the homepage (all screen sizes) the whole header is hidden at the top and slides in, compact and with a shadow, once the hero headline has scrolled out of view; it hides again when scrolling back up. Without JavaScript it's a normal header. Other pages always show it. The brand reads "Tech for Good London" ("Tech for Good" in yellow, "London" in white). Mark the current page with `aria-current="page"`. Below 900px the nav collapses into a menu button (☰ / ✕).
 - **Hero carousel:** crossfade every 5s, with dots to jump to a photo (clicking one resets the timer). No previous/next arrows: removed on request, as the photos are decorative. On mobile the dots sit at the top right of the photo, clear of the big logo. It pauses on hover or focus. No separate pause button: Marcel decided against one (2026-11-15), knowing WCAG 2.2.2 asks for a pause control. With `prefers-reduced-motion`, no auto-advance and no fades. It takes any number of photos. The first image loads eagerly; the rest use `loading="lazy"`. Check text contrast over the photo at tablet widths (about 760–1200px), where the text overlaps the photo more.
-- **Next-meetup card:** filled from iCal at build time. Fallback when no upcoming event: "No meetup scheduled yet" plus a link to Luma.
+- **Next-meetup card:** filled from iCal at build time. When no event is upcoming, it shows the last meetup ("Last meetup", muted date badge, event name linking to its Luma page, "Next date coming soon") if that ended within 60 days (`SHOW_PAST_DAYS` in `src/data/events.ts`); otherwise "No meetup scheduled yet". In both cases the button ("Get notified") goes to the mailing-list signup (`#newsletter`), not to Luma: following a Luma calendar doesn't notify people about new events.
+  - `scripts/fetch-events.mjs` fetches Luma's public feed and writes all its events (past and upcoming) to `src/data/events.json` (not committed). `npm run build` always refetches (`prebuild`); `npm run dev` fetches only if the file is missing (`predev`), so you can edit the JSON by hand to try the card or the fallback, and `npm run events` refreshes it.
+  - If the feed can't be loaded, CI (`CI` env var set) fails the build, so the live site keeps the last good version; locally it warns and keeps the existing file (or an empty list).
+  - The feed has no URL field: the event link is taken from the description, the venue from the first part of `LOCATION`. No venue → shown as "Online".
 - **Resources page:** all items rendered in the static HTML. Search (name, description, category) and the category chips filter the rendered list with a small script. The page still works without JavaScript. Show a live count and an empty state.
 - **Links:** in-site links to "How can we help?" go to `/#help`, not to the top of the homepage. Compute the footer © year at build time.
 
@@ -122,7 +127,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 - **Privacy policy page:** what each form collects (incl. phone numbers and LinkedIn URLs), why, where it's sent (email, PHP host, newsletter provider), how long it's kept, how to ask for deletion, and that we use no tracking cookies. Required before any form goes live (UK GDPR).
 - **Legal info page:** who runs the site and how to contact them (Open Collective fiscal host details, if any), plus disclaimers for the resource directory (third-party links, "Checked by us" isn't an endorsement). Check whether an Impressum-style notice is needed if anyone involved is based in Germany.
 - Domain.
-- Newsletter provider.
+- Newsletter provider (our own list, not Luma; see Decisions).
 - Build page: offer pay-what-you-can development publicly or "on request". The homepage Build card copy depends on this.
 - Contact form "Offer to help" option. Current recommendation: keep it, because coaching and investor intros depend on volunteers.
 - Placeholders: Open Collective URL, LinkedIn URL, code of conduct, privacy policy, contact email, founding story, About page story, organisers, partner logos.

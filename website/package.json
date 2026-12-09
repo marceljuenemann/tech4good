@@ -3,8 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/fetch-events.mjs --if-missing",
     "dev": "astro dev",
+    "prebuild": "node scripts/fetch-events.mjs",
     "build": "astro build",
+    "events": "node scripts/fetch-events.mjs",
     "preview": "astro preview",
     "check": "astro check"
   },

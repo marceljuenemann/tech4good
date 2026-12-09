@@ -8,7 +8,7 @@ import { links, newsletterEndpoint, url } from '../config';
 const helpCards = [
   {
     title: 'Careers in Tech for Good',
-    text: 'Find your way into impact work — curated job boards and courses, plus a free career coaching session with someone from the community.',
+    text: 'Find your way into impact work — curated job boards and courses, and a chance to talk to people already working in tech for good.',
     cta: 'Explore careers',
     href: url('/careers/'),
     icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
@@ -16,17 +16,10 @@ const helpCards = [
   {
     title: 'Build your idea',
     // "non‑profits" uses a non-breaking hyphen (U+2011) so it never splits across lines.
-    text: 'Software development and consulting for charities, non‑profits and impact founders — from a free first conversation to pay-what-you-can builds.',
+    text: 'For charities, non‑profits and impact founders — talk your idea through with developers and designers in our community who build for impact.',
     cta: 'Get tech help',
     href: url('/build/'),
     icon: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-  },
-  {
-    title: 'Funding',
-    text: 'Grants, accelerators and impact investors — and warm introductions to people in our community who work in impact VC.',
-    cta: 'Find funding',
-    href: url('/funding/'),
-    icon: '<path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-3 2.5-6 8-6 0 4-3 6-8 6z"/>',
   },
   {
     title: 'Community',
@@ -34,6 +27,13 @@ const helpCards = [
     cta: 'Find your people',
     href: url('/community/'),
     icon: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c3 .1 5.5 2.2 5.5 5.8"/>',
+  },
+  {
+    title: 'Funding',
+    text: 'Grants, accelerators and impact investors — find people in our community who’ve raised funding or work in impact VC.',
+    cta: 'Find funding',
+    href: url('/funding/'),
+    icon: '<path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-3 2.5-6 8-6 0 4-3 6-8 6z"/>',
   },
   {
     title: 'Resources',
@@ -44,7 +44,7 @@ const helpCards = [
   },
   {
     title: 'Something else',
-    text: 'Not sure where you fit? Tell us what you’re looking for and we’ll point you in the right direction.',
+    text: 'Not sure where you fit? Tell us what you’re looking for and we’ll do our best to point you in the right direction.',
     cta: 'Get in touch',
     href: url('/contact/'),
     icon: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
@@ -61,7 +61,7 @@ const helpCards = [
       <div class="heading">
         <h2 class="h2">How can we help?</h2>
         <p class="lead">
-          Tell us where you are and we’ll point you to the right resources — and the right people in
+          Tell us what you are looking for and we'll try to point you to the right resources and the right people in
           our community.
         </p>
       </div>
@@ -101,7 +101,7 @@ const helpCards = [
     <div class="container row">
       <div class="nl-copy">
         <h2 id="newsletter-title">Stay in the loop</h2>
-        <p>We’ll email you about new meetups, resources and opportunities from the community. No spam, unsubscribe any time.</p>
+        <p>Join our mailing list to hear about new meetups, resources and opportunities from the community.</p>
       </div>
       <form class="nl-form" method="post" action={newsletterEndpoint} aria-labelledby="newsletter-title">
         <label for="nl-email">Email address</label>

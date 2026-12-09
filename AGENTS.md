@@ -128,7 +128,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 - **Legal info page:** who runs the site and how to contact them (Open Collective fiscal host details, if any), plus disclaimers for the resource directory (third-party links, "Checked by us" isn't an endorsement). Check whether an Impressum-style notice is needed if anyone involved is based in Germany.
 - Domain.
 - Newsletter provider (our own list, not Luma; see Decisions).
-- Build page: offer pay-what-you-can development publicly or "on request". The homepage Build card copy depends on this.
+- Build page: offer pay-what-you-can development publicly or "on request". (The homepage Build card no longer mentions it.)
 - Contact form "Offer to help" option. Current recommendation: keep it, because coaching and investor intros depend on volunteers.
 - Placeholders: Open Collective URL, LinkedIn URL, code of conduct, privacy policy, contact email, founding story, About page story, organisers, partner logos.
 - WhatsApp: the form (current plan) or an invite link that needs admin approval. The invite link avoids collecting phone numbers.

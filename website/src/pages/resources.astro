@@ -74,7 +74,12 @@ for (const h of getHeadings()) {
         </p>
       </div>
 
-      <FormShell name="resources" label="Propose an edit to the directory" class="side propose-form">
+      <FormShell
+        name="resources"
+        label="Propose an edit to the directory"
+        class="side propose-form"
+        sentText="Your suggestion helps keep the list up to date. We’ll take a look."
+      >
         <fieldset class="choices">
           <legend>I’d like to…</legend>
           <div class="chip-options">
@@ -88,19 +93,16 @@ for (const h of getHeadings()) {
           <label class="field">Website<input class="input" type="url" name="url" placeholder="https://" /></label>
         </div>
         <label class="field">
-          Category
-          <select class="input" name="category">
-            {sections.map((s) => <option>{s.text}</option>)}
-            <option>Not sure</option>
-          </select>
-        </label>
-        <label class="field">
           What should we know?
           <textarea class="input" name="message" rows="4"></textarea>
         </label>
         <label class="field">
           <span>Your email <span class="optional">(optional, if you’d like a reply)</span></span>
           <input class="input" type="email" name="email" autocomplete="email" />
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="newsletter" data-require="email" />
+          <span>Sign me up for the newsletter too: news about meetups, resources and opportunities.</span>
         </label>
         <button type="submit" class="btn btn-primary btn-lg submit">Send suggestion</button>
       </FormShell>

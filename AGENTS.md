@@ -32,7 +32,7 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 | Scheduled rebuild | A GitHub Actions schedule (daily) rebuilds and redeploys with no commit, so the next-meetup card stays current. Also allow manual runs (`workflow_dispatch`). |
 | Resource data | **`London.md` (repo root) is the single source of truth**: plain Markdown, rendered as the resources page and easy to edit through GitHub pull requests. It stays in the root because it's linked from elsewhere on GitHub. Changed from a YAML plan (2026-12-09): a plain list reads better than cards, and Markdown keeps the flexibility (intros, callouts, nesting, inline HTML). |
 | Events | Next-meetup card generated **at build time from Luma's public iCal feed**. No Luma API (it needs a paid plan). |
-| Forms | Plain HTML `<form method="post">` to a **small PHP script on Marcel's existing web host**. It emails Marcel, then redirects to a thank-you or error page. Works without JavaScript. |
+| Forms | Sent **in the background with JavaScript** (`fetch`, cross-origin with CORS) to a **small PHP script on Marcel's existing web host**, which emails Marcel. The form card then shows a "sent" message in place, or an error, without leaving the page (decided 2026-12-09, instead of a page redirect). Without JavaScript the form still posts to the same endpoint as a normal page load. |
 | Spam | Hidden spam-trap (honeypot) field on every form. Add Cloudflare Turnstile only if spam gets through. |
 | Newsletter | The provider's **public embedded-form signup address**, posted to directly from HTML. No API key in the site. The provider handles double opt-in. Our own mailing list, **not Luma's newsletters**: we own the list and the consent, and Luma's weekly send limit is kept for event invites. Provider not chosen yet (e.g. Buttondown, Mailchimp, Brevo). |
 | Fonts | **Self-hosted** (e.g. Fontsource): Quicksand 600/700 and Inter 400–700. No Google Fonts CDN, for privacy and speed. |
@@ -94,11 +94,21 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 
 ## Forms backend (`backend/forms.php`)
 
+**Email format (decided 2026-12-09):** plain text, readable, easy to forward or reply to. Subject `[Tech for Good] <form heading> – <name>`, Reply-To set to the sender's email if the form has one. Short answers as `Label: value` lines (no colon after a label ending in `?` or `…`), long answers and text areas as their own paragraph under the label, `[x] …` for a single checkbox (consent), checkbox/radio groups as the chosen options' labels after the fieldset legend. Footer: the page the form was sent from. The labels are the ones on the page, so the email always matches the form.
+
+- `src/lib/form-email.ts` builds this email from a form in the browser (`formatFormEmail`).
+- **Sending (`FormShell` script):** on submit (after the browser's own validation) it POSTs all fields plus `_subject`, `_body` and `_reply_to` (the formatted email) to `formEndpoint` with `fetch`, form-encoded with only an `Accept: application/json` header, so it's a "simple" cross-origin request with no preflight. While sending, the button reads "Sending…". On success the form's contents are replaced by "Thanks, <first name>!" plus the form's `sentText` prop, and focus moves there. On failure an error box appears under the button and the answers stay filled in.
+- **Dummy mode (now):** while `formEndpoint` in `config.ts` is a `#todo` placeholder, nothing is sent: the email is printed to the browser console and the "sent" message appears after a short delay.
+- A checkbox with `data-require="<field>"` makes that field required while ticked (the newsletter checkbox requires the email).
+
 - One endpoint handles all forms (careers, build, funding, community, contact, resources), told apart by a hidden `form` field.
-- Honeypot field (e.g. `website`), visually hidden, `tabindex="-1"`, `autocomplete="off"`. If it's filled in, redirect to the success page and drop the submission.
-- Validate required fields on the server too. Send the email through SMTP, not bare `mail()`, so it doesn't land in spam. Then redirect with 303 to `/thanks/` or `/form-error/`.
+- CORS: answer with `Access-Control-Allow-Origin` set to the site's origin (plus `http://localhost:4321` for local testing), not `*`.
+- Honeypot field (`website`), visually hidden, `tabindex="-1"`, `autocomplete="off"`. If it's filled in, answer as if it worked and drop the submission (the script already skips sending then).
+- Validate the required fields of each form on the server too, from the raw fields. Use `_body` as the email text, `_subject` as the subject (prefix and length-limit it) and `_reply_to` as Reply-To after checking it's a valid address. Send through SMTP, not bare `mail()`, so it doesn't land in spam.
+- Respond with JSON (`{"ok": true}` / `{"ok": false}` and a 4xx/5xx status). For a request without `Accept: application/json` (no JavaScript), build the email from the raw fields instead and redirect with 303 back to the page it came from (only if that's on the site's own origin).
+- Newsletter checkbox (`newsletter` field, Resources form so far): for now it just shows up in the email and Marcel signs the person up by hand. Later the PHP script could add them through the newsletter provider's API (double opt-in).
 - Keep the SMTP credentials and recipient address in server config outside the web root. Never commit secrets.
-- The Community form collects phone numbers and LinkedIn URLs. Keep only what's needed, and describe it in the privacy policy.
+- The Community form collects phone numbers and LinkedIn URLs, and the Resources form can opt people into the newsletter. Keep only what's needed, and describe it in the privacy policy.
 
 ## Accessibility and performance
 

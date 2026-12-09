@@ -98,7 +98,7 @@ The original files are in the design export (or ask Marcel for the originals). O
 
 - **Superseded (2026-12-09):** the card grid, search, filter chips and live count were replaced by a plain, readable list rendered from `London.md`, with a contents navigation. Section headings have a short yellow bar underneath. See AGENTS.md, "Resource data".
 - 🟢 items → green tick; 🟡 items → plain grey dot. A short key in the page intro, under the lead text, explains them. No divider lines between sections.
-- **"Propose an edit" form:** add / update / remove, name, URL, category, notes, optional email. Also link to the GitHub file for people who'd rather open a pull request.
+- **"Propose an edit" form:** add / update / remove, name, URL, notes, optional email, and an unticked "Sign me up for the newsletter too" checkbox (makes the email required). No category (removed 2026-12-09). Also link to the GitHub file for people who'd rather open a pull request.
 
 ### Help pages (Careers, Build, Funding, Community, Contact)
 

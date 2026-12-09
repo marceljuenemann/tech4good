@@ -96,14 +96,8 @@ The original files are in the design export (or ask Marcel for the originals). O
 
 ### Resources page
 
-- Search (name, description, category) plus category filter chips: All, Communities, Causes, Job boards, Volunteering, Funding, Spaces, Beyond London.
-- Live count ("N resources") and an empty state.
-- Grouped by section → subgroup → cards (name link, description, optional "Checked by us" badge).
-- **Single source of truth:** generate this page from `London.md` at build time; don't duplicate the data.
-  - 🟢 items → "Checked by us" badge.
-  - 🟡 items → no badge.
-  - Skip the "No longer active" entries.
-  - Items with no link render as plain text.
+- **Superseded (2026-12-09):** the card grid, search, filter chips and live count were replaced by a plain, readable list rendered from `London.md`, with a contents navigation. Section headings have a short yellow bar underneath. See AGENTS.md, "Resource data".
+- 🟢 items → green tick; 🟡 items → plain grey dot. A short key in the page intro, under the lead text, explains them. No divider lines between sections.
 - **"Propose an edit" form:** add / update / remove, name, URL, category, notes, optional email. Also link to the GitHub file for people who'd rather open a pull request.
 
 ### Help pages (Careers, Build, Funding, Community, Contact)

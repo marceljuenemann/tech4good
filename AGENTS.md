@@ -30,7 +30,7 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 | Generator | **Astro**, outputting plain HTML. Ship JavaScript only where needed: hero carousel, header that shrinks on scroll, resource search. These are small standalone scripts, not framework islands. |
 | Hosting | **GitHub Pages**, built and deployed by **GitHub Actions**. |
 | Scheduled rebuild | A GitHub Actions schedule (daily) rebuilds and redeploys with no commit, so the next-meetup card stays current. Also allow manual runs (`workflow_dispatch`). |
-| Resource data | `London.md` is being retired. A **YAML file is the single source of truth** for the resources page and the help-page lists. |
+| Resource data | **`London.md` (repo root) is the single source of truth**: plain Markdown, rendered as the resources page and easy to edit through GitHub pull requests. It stays in the root because it's linked from elsewhere on GitHub. Changed from a YAML plan (2026-12-09): a plain list reads better than cards, and Markdown keeps the flexibility (intros, callouts, nesting, inline HTML). |
 | Events | Next-meetup card generated **at build time from Luma's public iCal feed**. No Luma API (it needs a paid plan). |
 | Forms | Plain HTML `<form method="post">` to a **small PHP script on Marcel's existing web host**. It emails Marcel, then redirects to a thank-you or error page. Works without JavaScript. |
 | Spam | Hidden spam-trap (honeypot) field on every form. Add Cloudflare Turnstile only if spam gets through. |
@@ -51,7 +51,7 @@ website/                     # the Astro site
     pages/                   # index, careers, build, funding, community, contact, resources, about
     data/photos.ts           # carousel photos + alt text (any number)
     data/events.ts           # reads events.json (generated, gitignored) and picks the next meetup
-    data/resources.ts        # TEMPORARY copy of the mockup data; replace with resources.yaml
+    lib/resources-markdown.mjs  # Markdown plugin for London.md: 🟢/🟡 markers → classes, build check
     styles/global.css        # tokens (CSS custom properties), base styles, buttons, form styles
   scripts/fetch-events.mjs   # Luma iCal feed → src/data/events.json
 backend/forms.php            # planned: deployed separately to the PHP host, not to GitHub Pages
@@ -62,37 +62,22 @@ Conventions:
 
 - In-site links go through `url()` from `config.ts`, so the site still works if it's hosted under a sub-path.
 - Every form uses `FormShell`, which adds the endpoint, the hidden `form` name and the spam-trap field.
-- Help-page resource lists are hard-coded in each page for now (marked TODO); move them to the YAML.
+- Help-page resource lists are hard-coded in each page for now (marked TODO); pick them from `London.md` instead.
 - Scripts are small `<script>` blocks in the component that needs them. `BaseLayout` adds a `js` class to `<html>`, so the CSS can hide JS-only controls (carousel buttons, resource filters, mobile menu) when scripts don't run.
 
-## Resource data (`resources.yaml`)
+## Resource data (`London.md`)
 
-The suggested schema is below; adjust it if needed, but keep it simple to edit by hand and through GitHub pull requests.
+Plain Markdown in the repo root (outside `website/`; `astro.config.mjs` tells the dev server to watch it), rendered as-is on `/resources/` through Astro's Markdown pipeline (Sätteri) plus a small plugin, `src/lib/resources-markdown.mjs`. The dev server doesn't reload that plugin: restart `npm run dev` after changing it. The editing conventions are in a comment at the top of the file:
 
-```yaml
-- section: Communities          # top-level section; also a filter chip on /resources
-  id: communities
-  intro: Optional short paragraph shown under the heading
-  groups:
-    - title: Tech for good        # empty or missing = no subheading
-      intro: Optional ("Best for: …" notes on Funding)
-      items:
-        - name: Good Tech
-          url: https://www.goodtech.ventures/   # optional; no url → plain text
-          description: Community for early-stage tech-for-good startups.
-          verified: true                         # true → "Checked by us" badge
-          inactive: false                        # true → skip on the site
-          tags: [careers]                        # optional; used to pick items for help pages
-```
+- The title, "About this page" and "Table of Contents" are for readers on GitHub; the website skips them (it has its own header and navigation). Keep the Table of Contents in sync by hand.
 
-Rules:
-
-- Validate the file at build time against a schema (e.g. Zod in Astro content collections). An unknown key, a missing name or a malformed URL fails the build.
-- Help-page lists (Careers, Build, Funding, Community) are hand-picked subsets. Select them by name or tag from the YAML, and fail the build if a referenced name doesn't exist. Don't copy entries into page files.
-- An item may appear in more than one place (e.g. Newspeak House under Civic tech and Spaces). Count unique items in the "N resources" label.
+- `## Section` and `### Group` headings become the page's contents navigation (sticky sidebar on desktop; main sections as links on small screens). Heading anchors are what other pages link to, e.g. `/resources/#funding`.
+- One resource per list item: `- 🟢 [**Name**](https://…) — Description`. 🟢 = checked by us (green tick), 🟡 = suggested by AI, not checked yet (grey dot). A short key in the page intro explains them. The plugin turns the markers into classes and fails the build if a resource has neither.
+- Anything else Markdown can do is fine: intro paragraphs, "Best for:" notes, `>` callouts (yellow box), nested items, `<details>` for no-longer-active entries. `<!-- comments -->` are stripped from the page.
 - Links to private individuals (e.g. personal LinkedIn profiles) don't belong in descriptions.
-- The Resources page's "open a pull request" link points to this YAML file on GitHub.
-- Migration: convert `London.md` into the YAML once, then delete `London.md`. The design's Resources mockup contains shortened descriptions that are a useful starting point.
+- The Resources page's "open a pull request" link points to this file on GitHub.
+- No search or filters: the page is meant to be read from top to bottom (Ctrl+F works). Revisit if it gets much longer.
+- Help-page lists (Careers, Build, Funding, Community) are hand-picked subsets, still hard-coded (TODO). Plan: parse `London.md` at build time, select items by name, and fail the build if a name doesn't exist, rather than copying entries into page files.
 
 ## Behaviours to implement
 
@@ -104,7 +89,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
   - `scripts/fetch-events.mjs` fetches Luma's public feed and writes all its events (past and upcoming) to `src/data/events.json` (not committed). `npm run build` always refetches (`prebuild`); `npm run dev` fetches only if the file is missing (`predev`), so you can edit the JSON by hand to try the card or the fallback, and `npm run events` refreshes it.
   - If the feed can't be loaded, CI (`CI` env var set) fails the build, so the live site keeps the last good version; locally it warns and keeps the existing file (or an empty list).
   - The feed has no URL field: the event link is taken from the description, the venue from the first part of `LOCATION`. No venue → shown as "Online".
-- **Resources page:** all items rendered in the static HTML. Search (name, description, category) and the category chips filter the rendered list with a small script. The page still works without JavaScript. Show a live count and an empty state.
+- **Resources page:** `London.md` rendered as one readable list with a contents navigation, no JavaScript. See "Resource data" above.
 - **Links:** in-site links to "How can we help?" go to `/#help`, not to the top of the homepage. Compute the footer © year at build time.
 
 ## Forms backend (`backend/forms.php`)

@@ -11,6 +11,14 @@ Tech for Good resources, organizations and communities in London.
 Maintained by [Marcel Juenemann](https://www.linkedin.com/in/marcel-juenemann/). To suggest additions or edits, send a Pull Request or [message me](mailto:techforgood@marcel.world).
 
 <!--
+This file is also the resources page of the website (/resources/), rendered from here at build time.
+The "About this page" and "Table of Contents" sections are only for GitHub; the website skips them.
+
+Conventions:
+* `## Section` headings appear in the website's navigation; `### Group` headings under them too.
+* One resource per list item: `- 🟢 [**Name**](https://…) — Description`. The build fails if a resource has neither 🟢 nor 🟡.
+* Keep the Table of Contents in sync when adding or renaming headings.
+
 Criteria:
 * For the purpose of this page I'll define Tech for Good as building tech solutions (as opposed to just using existing tech) with primarily altruistic intentions (e.g. profit as a tool rather than the end goal). 
 * Prefer organizations / collections of resources. Avoid specific listing specific companies / startups
@@ -52,7 +60,7 @@ Criteria:
 
 - 🟢 [**Tech for Good Community**](https://luma.com/tech-for-good) — Monthly in-person meetups and WhatsApp group with 100+ members
 - 🟢 [**Good Tech**](https://www.goodtech.ventures/) — Community for early stage tech-for-good startups run by [Catch22](https://www.catch-22.org.uk/)
-- 🟢 **London Responsible Tech Breakfast Club** — Regular breakfast meetup on responsible tech and AI, organised by [Juhi Koré](https://www.linkedin.com/in/juhikore/) (reach out to join) and Adam Ingle
+- 🟢 **London Responsible Tech Breakfast Club** — Regular breakfast meetup on responsible tech and AI. Contact us for an intro
 - <details>
   <summary>No longer active groups</summary>
 
@@ -240,7 +248,7 @@ Best for: ventures with a working solution that fits a challenge theme.
 
 ## Spaces
 
-> ℹ️ London has multiple spaces that focus on getting "changemakers" together, although none of these specialize in Tech for Good to my knowledge
+> ℹ️ London has multiple spaces that focus on getting "changemakers" together, although as far as we know none of them specialise in Tech for Good
 
 - 🟢 [**Impact Hub London**](https://london.impacthub.net/) — Coworking space in Euston with various programs for social enterprises
 - 🟢 [**The Conduit**](https://www.theconduit.com/) — Members' club in central London for a community of changemakers working towards a just and sustainable future

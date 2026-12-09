@@ -4,7 +4,7 @@ import PageIntro from '../components/PageIntro.astro';
 import FormShell from '../components/FormShell.astro';
 import { links, url } from '../config';
 
-// TODO: pick these from the resources YAML by name once it exists.
+// TODO: pick these from London.md by name (see AGENTS.md).
 const groups = [
   {
     title: 'Tech for good & impact',
@@ -88,7 +88,7 @@ const groups = [
       <div class="heading">
         <h2 id="others-title">Other communities we love</h2>
         <p class="lead">
-          A starting point — the full list is in the <a href={url('/resources/?category=communities')}>resources directory</a>.
+          A starting point — the full list is in the <a href={url('/resources/#communities')}>resources directory</a>.
         </p>
       </div>
       <div class="groups">

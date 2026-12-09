@@ -15,7 +15,6 @@ export const links = {
   codeOfConduct: '#todo-code-of-conduct', // TODO
   privacy: '#todo-privacy', // TODO: privacy policy page
   github: 'https://github.com/marceljuenemann/tech4good',
-  // TODO: point at the resources YAML once it exists.
   resourcesSource: 'https://github.com/marceljuenemann/tech4good/blob/main/London.md',
 };
 

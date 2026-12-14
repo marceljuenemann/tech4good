@@ -4,7 +4,7 @@ export const site = {
   name: 'Tech for Good Community London',
   shortName: 'Tech for Good',
   description:
-    'A volunteer-run community for people using technology to make life better — in London and beyond.',
+    'Monthly meetups for developers, entrepreneurs, non-profits, funders and anyone building tech that makes life better. Volunteer-run, in London.',
   contactEmail: 'hello@tech4good.london',
   /**
    * The company that provides the website (the community itself isn't a legal entity). Named in the
@@ -21,7 +21,7 @@ export const site = {
 export const links = {
   luma: 'https://luma.com/tech-for-good',
   openCollective: 'https://opencollective.com/techforgood-london',
-  linkedIn: '#todo-linkedin', // TODO
+  linkedIn: 'https://www.linkedin.com/company/136944082/',
   privacy: url('/privacy/'),
   /** Organisers' LinkedIn profiles, linked from the homepage's "About us". */
   organisers: {

@@ -127,7 +127,5 @@ Written 2026-12-14, kept deliberately short. HTTP 403 Limited (`site.provider.na
 
 - **Legal info:** done as a section on the Contact page (`/contact/#legal`, 2026-12-14): HTTP 403 Limited's company number and registered office (from `site.provider`), the contact email, and a disclaimer for third-party links. Still to check: whether an Impressum-style notice is needed if anyone involved is based in Germany.
 - Newsletter provider (our own list, not Luma; see Decisions).
-- Build page: offer pay-what-you-can development publicly or "on request". (The homepage Build card no longer mentions it.)
-- Placeholders: LinkedIn URL.
 - WhatsApp: the form (current plan) or an invite link that needs admin approval. The invite link avoids collecting phone numbers.
 - Logo refresh, possibly as an SVG.

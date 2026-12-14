@@ -115,10 +115,10 @@ The original files are in the design export (or ask Marcel for the originals). O
 ### Footer (all pages)
 
 - Logo plus a one-line description.
-- **Get involved:** Events on Luma, Join the community, Follow us on LinkedIn, Contact us.
+- **Get involved:** Events on Luma, Join the community, Follow us on LinkedIn.
 - **Explore:** How we help, Resources, Our story (→ `/#about`).
-- **Support:** Open Collective, Contribute on GitHub, Code of conduct, Privacy policy.
-- Bottom line: © year + contact email.
+- **Support:** Donate (Open Collective), Contact us, Privacy policy.
+- Bottom line: "Website provided by HTTP 403 Limited" + contact email (hello@tech4good.london). No © line (changed 2026-12-14).
 
 ## Integrations (not in the design — needs deciding)
 

@@ -5,16 +5,16 @@ export const site = {
   shortName: 'Tech for Good',
   description:
     'A volunteer-run community for people using technology to make life better — in London and beyond.',
-  contactEmail: '[CONTACT EMAIL]', // TODO
+  contactEmail: 'hello@tech4good.london',
+  /** Shown in the footer: the community isn't a legal entity, so the company that runs the website is named. */
+  provider: 'HTTP 403 Limited',
 };
 
 export const links = {
   luma: 'https://luma.com/tech-for-good',
-  openCollective: '#todo-open-collective', // TODO
+  openCollective: 'https://opencollective.com/techforgood-london',
   linkedIn: '#todo-linkedin', // TODO
-  codeOfConduct: '#todo-code-of-conduct', // TODO
-  privacy: '#todo-privacy', // TODO: privacy policy page
-  github: 'https://github.com/marceljuenemann/tech4good',
+  privacy: url('/privacy/'),
   resourcesSource: 'https://github.com/marceljuenemann/tech4good/blob/main/London.md',
 };
 

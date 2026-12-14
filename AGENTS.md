@@ -48,14 +48,14 @@ website/                     # the Astro site
     assets/                  # logo, wordmark logo, carousel photos (optimised at build time)
     components/              # Logo, Header, Footer, Hero (carousel), NextMeetup, PageIntro, LinkList, FormShell
     layouts/BaseLayout.astro # <head>, skip link, header, footer
-    pages/                   # index, careers, build, funding, community, contact, resources
+    pages/                   # index, careers, build, funding, community, contact, resources, privacy
     data/photos.ts           # carousel photos + alt text (any number)
     data/events.ts           # reads events.json (generated, gitignored) and picks the next meetup
     lib/resources-markdown.mjs  # Markdown plugin for London.md: 🟢/🟡 markers → classes, build check
     styles/global.css        # tokens (CSS custom properties), base styles, buttons, form styles
   scripts/fetch-events.mjs   # Luma iCal feed → src/data/events.json
 backend/                     # forms.php + README: deployed by hand to Marcel's goneo web space, not to GitHub Pages
-.github/workflows/           # planned: build + deploy on push, daily scheduled rebuild
+.github/workflows/deploy.yml  # build + deploy to GitHub Pages: on push to main, daily at 05:17 UTC, or by hand
 ```
 
 Conventions:
@@ -90,7 +90,8 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
   - If the feed can't be loaded, CI (`CI` env var set) fails the build, so the live site keeps the last good version; locally it warns and keeps the existing file (or an empty list).
   - The feed has no URL field: the event link is taken from the description, the venue from the first part of `LOCATION`. No venue → shown as "Online".
 - **Resources page:** `London.md` rendered as one readable list with a contents navigation, no JavaScript. See "Resource data" above.
-- **Links:** in-site links to "How can we help?" go to `/#help`, not to the top of the homepage. Compute the footer © year at build time.
+- **Links:** in-site links to "How can we help?" go to `/#help`, not to the top of the homepage.
+- **Footer:** three link columns of three (Get involved, Explore, Support) and a bottom line "Website provided by HTTP 403 Limited · hello@tech4good.london" (`site.provider`, `site.contactEmail`). No © line: the community isn't a legal entity, so the company that runs the site is named instead (decided 2026-12-14).
 
 ## Forms backend (`backend/forms.php`)
 
@@ -111,6 +112,10 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 - Newsletter checkbox (`newsletter` field, Resources form so far): for now it just shows up in the email and Marcel signs the person up by hand. Later the PHP script could add them through the newsletter provider's API (double opt-in).
 - The Community form ("Join the community": mailing list and/or WhatsApp group) collects an email and/or a mobile number, and the Resources form can opt people into the newsletter. Keep only what's needed, and describe it in the privacy policy.
 
+## Privacy policy (`/privacy/`)
+
+Written 2026-12-14, kept deliberately short. HTTP 403 Limited is named as data controller; contact is `site.contactEmail`. It says there's **no analytics and no tracking cookies**: update it when analytics is added (see Decisions), and whenever a form starts collecting something new, the newsletter provider is chosen (name it under "Who else handles it"), or a new third-party service is used. Form messages are kept two years at most. Change the "Last updated" date at the top of `privacy.astro` with every change.
+
 ## Accessibility and performance
 
 - Text contrast 4.5:1 or better, touch targets 44px or larger, a real `<label>` on every input, `aria-label` on icon-only buttons, and `aria-hidden` on decorative SVGs.
@@ -120,10 +125,9 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 
 ## Still open
 
-- **Privacy policy page:** what each form collects (incl. phone numbers, and LinkedIn URLs on the Careers form if it asks), why, where it's sent (email, PHP host, newsletter provider), how long it's kept, how to ask for deletion, and that we use no tracking cookies. Required before any form goes live (UK GDPR).
-- **Legal info page:** who runs the site and how to contact them (Open Collective fiscal host details, if any), plus disclaimers for the resource directory (third-party links, "Checked by us" isn't an endorsement). Check whether an Impressum-style notice is needed if anyone involved is based in Germany.
+- **Legal info page:** who runs the site (HTTP 403 Limited, Marcel's company) and how to contact them. If the site counts as the company's website, UK company disclosure rules ask for its registered name, number and registered office there (Open Collective fiscal host details, if any), plus disclaimers for the resource directory (third-party links, "Checked by us" isn't an endorsement). Check whether an Impressum-style notice is needed if anyone involved is based in Germany.
 - Newsletter provider (our own list, not Luma; see Decisions).
 - Build page: offer pay-what-you-can development publicly or "on request". (The homepage Build card no longer mentions it.)
-- Placeholders: Open Collective URL, LinkedIn URL, code of conduct, privacy policy, contact email, founding story (homepage "Our story").
+- Placeholders: LinkedIn URL, founding story (homepage "Our story").
 - WhatsApp: the form (current plan) or an invite link that needs admin approval. The invite link avoids collecting phone numbers.
 - Logo refresh, possibly as an SVG.

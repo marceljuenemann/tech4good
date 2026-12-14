@@ -206,6 +206,8 @@ Resources focused on specific causes.
 
 Not sure which legal structure fits your idea? Start with GOV.UK's [setting up a social enterprise](https://www.gov.uk/set-up-a-social-enterprise), which compares limited companies, CICs, co-operatives and charities.
 
+Raising from angel investors as a limited company? Most will expect [SEIS/EIS advance assurance](https://www.gov.uk/guidance/venture-capital-schemes-apply-for-advance-assurance) from HMRC, which gives them tax relief.
+
 ### Grants
 
 Best for: non-dilutive money at idea or pilot stage. Charities and CICs have the most options, but there are grants for limited companies too.
@@ -214,6 +216,8 @@ Best for: non-dilutive money at idea or pilot stage. Charities and CICs have the
 - 🟡 [**Funding Options for CICs**](https://www.cictools.co.uk/guides/cic-funding-grants) — Guide to grants and other funding sources for Community Interest Companies
 - 🟡 [**360Giving GrantNav**](https://grantnav.threesixtygiving.org/) — Searchable data on grants already awarded in the UK; useful for finding funders who back projects like yours
 - 🟡 [**Charity Excellence Funding Finder**](https://www.charityexcellence.co.uk/funding-finder-grants-directory/) — Free directory of UK grant funders for charities and community organisations
+- 🟡 [**School for Social Entrepreneurs**](https://www.the-sse.org/) — Learning programmes for social entrepreneurs, many with a grant attached (e.g. a London start-up programme with £4–7k set-up grants, supported by City Bridge Foundation)
+- 🟡 [**Innovate UK**](https://apply-for-innovation-funding.service.gov.uk/competition/search) — Government innovation grants for companies; the open Smart grants closed in 2025, so it's now mostly sector-specific competitions
 - 🟡 [**UnLtd**](https://www.unltd.org.uk/) — Grants, coaching and mentoring for individual social entrepreneurs, even at idea stage; no organisation needed
 - 🟡 [**EA Funds**](https://funds.effectivealtruism.org/) — Effective Altruism grant funds (Long-Term Future, EA Infrastructure, Animal Welfare) that accept applications from individuals and early-stage projects
 
@@ -223,6 +227,8 @@ Best for: founders who want a structured programme, or limited companies plannin
 
 - 🟢 [**Bethnal Green Ventures**](https://bethnalgreenventures.com/) — Early-stage tech for good investor; also runs regular [Tech for Good coffee](https://luma.com/bethnalgreenventures) events and a newsletter
 - 🟢 [**ImpactVC**](https://www.impactvc.co/) — Network for impact-focused venture capital; good starting point for finding impact VCs
+- 🟡 [**Zinc**](https://www.zinc.vc/) — London venture builder: a 12-month full-time programme to find co-founders and start a mission-driven company from scratch; currently focused on science for impact
+- 🟡 [**Ada Ventures**](https://www.adaventures.com/) — London pre-seed VC backing overlooked founders building businesses for a better future, roughly £250k–£1.5m
 - 🟡 [**Social Tech Trust**](https://socialtechtrust.org/) — Impact investor backing early-stage ventures that use tech to benefit people, communities and the planet
 - 🟡 [**Ambitious Impact**](https://www.charityentrepreneurship.com/) — London-based incubator that trains founders and provides seed funding to launch new high-impact charities; you're matched with a researched charity idea rather than bringing your own (formerly Charity Entrepreneurship)
 

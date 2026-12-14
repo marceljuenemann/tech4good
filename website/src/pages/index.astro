@@ -114,15 +114,18 @@ const helpCards = [
     </div>
   </section>
 
-  <section class="section">
+  <section id="about" class="section about" aria-labelledby="about-title">
     <div class="container about-row">
       <div class="about-copy">
-        <p class="eyebrow">About us</p>
-        <h2>A community, not an organisation.</h2>
+        <p class="eyebrow">Our story</p>
+        <h2 id="about-title">A community, not an organisation.</h2>
+        <!-- TODO: the founding story. -->
+        <p class="lead">[HOW IT STARTED — when and why the first meetup happened, and who was in the room.]</p>
         <p class="lead">
-          [FOUNDING STORY — two or three sentences: when and why the community started, and what keeps it going.]
+          [WHAT CHANGED — how the community grew, the WhatsApp group, the resource list, the moment it became more
+          than a meetup.]
         </p>
-        <a href={url('/about/')} class="more-link">Read our story →</a>
+        <p class="lead">[WHERE WE’RE GOING — what you hope the community does next.]</p>
       </div>
       <div class="support">
         <h3>Support the community</h3>
@@ -330,12 +333,16 @@ const helpCards = [
     }
   }
 
-  /* ---------- About teaser ---------- */
+  /* ---------- Our story ---------- */
+  .about {
+    scroll-margin-top: 80px;
+  }
+
   .about-row {
     display: flex;
     flex-wrap: wrap;
     gap: 48px;
-    align-items: stretch;
+    align-items: flex-start;
   }
 
   .about-copy {

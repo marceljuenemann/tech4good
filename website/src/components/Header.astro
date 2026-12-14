@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import { links, site, url } from '../config';
 
-export type NavKey = 'help' | 'resources' | 'about' | 'community' | null;
+export type NavKey = 'help' | 'resources' | 'community' | null;
 
 interface Props {
   current?: NavKey;
@@ -16,7 +16,6 @@ const nav: { key: NavKey; label: string; href: string }[] = [
   { key: null, label: 'Events', href: links.luma },
   { key: 'help', label: 'How we help', href: url('/#help') },
   { key: 'resources', label: 'Resources', href: url('/resources/') },
-  { key: 'about', label: 'About', href: url('/about/') },
 ];
 ---
 

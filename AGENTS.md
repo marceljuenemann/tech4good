@@ -17,7 +17,7 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 
 ## Design references
 
-- `design.html` is the exported design canvas: a self-unpacking bundle of eight page mockups (Home, Careers, Build, Funding, Community, Contact, Resources, About). Open it in a browser to view it. The About page was dropped (2026-12-14): its story is the homepage's "Our story" section (`/#about`), and the header has no About link.
+- `design.html` is the exported design canvas: a self-unpacking bundle of eight page mockups (Home, Careers, Build, Funding, Community, Contact, Resources, About). Open it in a browser to view it. The About page was dropped (2026-12-14): its story is the homepage's "About us" section (`/#about`), and the header has no About link.
 - `DESIGN_BRIEF.md` has the full page list, visual system, behaviours and placeholders.
 - The mockups are **references, not code**. Match their layout, copy and styling, but don't port the `sc-for` / `DCLogic` templating; build the pages properly in the stack below.
 - Keep the design easy to change: colours, type and spacing go in CSS custom properties, and each page section is its own component. The logo appears through a single component, so it can be swapped later.
@@ -128,6 +128,6 @@ Written 2026-12-14, kept deliberately short. HTTP 403 Limited (`site.provider.na
 - **Legal info:** done as a section on the Contact page (`/contact/#legal`, 2026-12-14): HTTP 403 Limited's company number and registered office (from `site.provider`), the contact email, and a disclaimer for third-party links. Still to check: whether an Impressum-style notice is needed if anyone involved is based in Germany.
 - Newsletter provider (our own list, not Luma; see Decisions).
 - Build page: offer pay-what-you-can development publicly or "on request". (The homepage Build card no longer mentions it.)
-- Placeholders: LinkedIn URL, founding story (homepage "Our story").
+- Placeholders: LinkedIn URL.
 - WhatsApp: the form (current plan) or an invite link that needs admin approval. The invite link avoids collecting phone numbers.
 - Logo refresh, possibly as an SVG.

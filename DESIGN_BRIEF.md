@@ -22,7 +22,7 @@ A simple, fast, mostly static website for a volunteer-run London community. Its 
 | `Community.dc.html` | `/community` | Meetups, WhatsApp group join form, other communities |
 | `Contact.dc.html` | `/contact` | "Something else" — general contact form |
 | `Resources.dc.html` | `/resources` | Full resource directory with search, filters, and "propose an edit" form |
-| `About.dc.html` | ~~`/about`~~ | Dropped (2026-12-14): the founding story is the homepage's "Our story" section (`/#about`) instead. No organisers, partners or "what we do" sections. |
+| `About.dc.html` | ~~`/about`~~ | Dropped (2026-12-14): the founding story is the homepage's "About us" section (`/#about`) instead. No organisers, partners or "what we do" sections. |
 
 ### Homepage sections (in order)
 
@@ -116,7 +116,7 @@ The original files are in the design export (or ask Marcel for the originals). O
 
 - Logo plus a one-line description.
 - **Get involved:** Events on Luma, Join the community, Follow us on LinkedIn.
-- **Explore:** How we help, Resources, Our story (→ `/#about`).
+- **Explore:** How we help, Resources, About us (→ `/#about`).
 - **Support:** Donate (Open Collective), Contact us, Privacy policy.
 - Bottom line: "Website provided by HTTP 403 Limited" + contact email (hello@tech4good.london). No © line (changed 2026-12-14).
 
@@ -135,7 +135,6 @@ The original files are in the design export (or ask Marcel for the originals). O
 - `[PRIVACY POLICY URL]`
 - `[CONTACT EMAIL]`
 - Next meetup `[MON]`, `[DD]`, `[EVENT NAME]`, `[TIME]`, `[VENUE]` (should come from Luma instead)
-- Homepage "Our story" (3 paragraphs)
 - WhatsApp group invite process (manual approval assumed)
 
 ## Open decisions

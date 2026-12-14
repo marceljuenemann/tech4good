@@ -23,6 +23,11 @@ export const links = {
   openCollective: 'https://opencollective.com/techforgood-london',
   linkedIn: '#todo-linkedin', // TODO
   privacy: url('/privacy/'),
+  /** Organisers' LinkedIn profiles, linked from the homepage's "About us". */
+  organisers: {
+    marcel: 'https://www.linkedin.com/in/marcel-juenemann/',
+    nila: 'https://www.linkedin.com/in/achianila/',
+  },
   resourcesSource: 'https://github.com/marceljuenemann/tech4good/blob/main/London.md',
 };
 

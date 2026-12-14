@@ -91,7 +91,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
   - The feed has no URL field: the event link is taken from the description, the venue from the first part of `LOCATION`. No venue → shown as "Online".
 - **Resources page:** `London.md` rendered as one readable list with a contents navigation, no JavaScript. See "Resource data" above.
 - **Links:** in-site links to "How can we help?" go to `/#help`, not to the top of the homepage.
-- **Footer:** three link columns of three (Get involved, Explore, Support) and a bottom line "Website provided by HTTP 403 Limited · hello@tech4good.london" (`site.provider`, `site.contactEmail`). No © line: the community isn't a legal entity, so the company that runs the site is named instead (decided 2026-12-14).
+- **Footer:** three link columns of three (Get involved, Explore, Support) and a bottom line "Website provided by HTTP 403 Limited · hello@tech4good.london" (`site.provider`, `site.contactEmail`); the company name links to the legal information on the Contact page (`/contact/#legal`: company name, number, registered office, email, and a disclaimer for third-party links). No © line: the community isn't a legal entity, so the company that runs the site is named instead (decided 2026-12-14).
 
 ## Forms backend (`backend/forms.php`)
 
@@ -114,7 +114,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 
 ## Privacy policy (`/privacy/`)
 
-Written 2026-12-14, kept deliberately short. HTTP 403 Limited is named as data controller; contact is `site.contactEmail`. It says there's **no analytics and no tracking cookies**: update it when analytics is added (see Decisions), and whenever a form starts collecting something new, the newsletter provider is chosen (name it under "Who else handles it"), or a new third-party service is used. Form messages are kept two years at most. Change the "Last updated" date at the top of `privacy.astro` with every change.
+Written 2026-12-14, kept deliberately short. HTTP 403 Limited (`site.provider.name`) is named as data controller; contact is `site.contactEmail`. It says there's **no analytics and no tracking cookies**: update it when analytics is added (see Decisions), and whenever a form starts collecting something new, or a new third-party service is used ("Who else handles it" already names Mailchimp, the planned newsletter provider: change it if that changes). Form messages are kept until someone asks for deletion (decided 2026-12-14). Company details aren't repeated: it links to `/contact/#legal`. Change the "Last updated" date at the top of `privacy.astro` with every change.
 
 ## Accessibility and performance
 
@@ -125,7 +125,7 @@ Written 2026-12-14, kept deliberately short. HTTP 403 Limited is named as data c
 
 ## Still open
 
-- **Legal info page:** who runs the site (HTTP 403 Limited, Marcel's company) and how to contact them. If the site counts as the company's website, UK company disclosure rules ask for its registered name, number and registered office there (Open Collective fiscal host details, if any), plus disclaimers for the resource directory (third-party links, "Checked by us" isn't an endorsement). Check whether an Impressum-style notice is needed if anyone involved is based in Germany.
+- **Legal info:** done as a section on the Contact page (`/contact/#legal`, 2026-12-14): HTTP 403 Limited's company number and registered office (from `site.provider`), the contact email, and a disclaimer for third-party links. Still to check: whether an Impressum-style notice is needed if anyone involved is based in Germany.
 - Newsletter provider (our own list, not Luma; see Decisions).
 - Build page: offer pay-what-you-can development publicly or "on request". (The homepage Build card no longer mentions it.)
 - Placeholders: LinkedIn URL, founding story (homepage "Our story").

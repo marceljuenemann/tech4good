@@ -6,8 +6,16 @@ export const site = {
   description:
     'A volunteer-run community for people using technology to make life better — in London and beyond.',
   contactEmail: 'hello@tech4good.london',
-  /** Shown in the footer: the community isn't a legal entity, so the company that runs the website is named. */
-  provider: 'HTTP 403 Limited',
+  /**
+   * The company that provides the website (the community itself isn't a legal entity). Named in the
+   * footer; full details in the legal information on the Contact page (/contact/#legal).
+   */
+  provider: {
+    name: 'HTTP 403 Limited',
+    registeredIn: 'England and Wales',
+    companyNumber: '16781742',
+    registeredOffice: '483 Green Lanes, London, England, N13 4BS',
+  },
 };
 
 export const links = {

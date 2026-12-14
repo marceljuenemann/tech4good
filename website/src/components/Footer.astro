@@ -2,8 +2,6 @@
 import Logo from './Logo.astro';
 import { links, site, url } from '../config';
 
-const year = new Date().getFullYear();
-
 const columns = [
   {
     title: 'Get involved',
@@ -11,7 +9,6 @@ const columns = [
       { label: 'Events on Luma', href: links.luma },
       { label: 'Join the community', href: url('/community/') },
       { label: 'Follow us on LinkedIn', href: links.linkedIn },
-      { label: 'Contact us', href: url('/contact/') },
     ],
   },
   {
@@ -25,9 +22,8 @@ const columns = [
   {
     title: 'Support',
     items: [
-      { label: 'Open Collective', href: links.openCollective },
-      { label: 'Contribute on GitHub', href: links.github },
-      { label: 'Code of conduct', href: links.codeOfConduct },
+      { label: 'Donate', href: links.openCollective },
+      { label: 'Contact us', href: url('/contact/') },
       { label: 'Privacy policy', href: links.privacy },
     ],
   },
@@ -56,7 +52,10 @@ const columns = [
     }
   </div>
   <div class="container bottom">
-    <p>© {year} {site.name} · {site.contactEmail}</p>
+    <p>
+      Website provided by <a href={url('/contact/#legal')}>{site.provider.name}</a> ·{' '}
+      <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+    </p>
   </div>
 </footer>
 
@@ -124,6 +123,10 @@ const columns = [
     padding-bottom: 32px;
     border-top: 1px solid var(--navy-border);
     font-size: 14px;
+  }
+
+  .bottom a {
+    color: inherit;
   }
 
   @media (max-width: 760px) {

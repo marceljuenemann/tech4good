@@ -16,7 +16,7 @@ A simple, fast, mostly static website for a volunteer-run London community. Its 
 | Design file | Route | Purpose |
 |---|---|---|
 | `Main.dc.html` | `/` | Homepage |
-| `Careers.dc.html` | `/careers` | Careers in Tech for Good — resources + career coaching request form |
+| `Careers.dc.html` | `/careers` | Careers in Tech for Good — resources + "Get career advice" form (we connect people with someone in impact tech) |
 | `Build.dc.html` | `/build` | Software development & consulting for charities / non-profits / impact founders — project form |
 | `Funding.dc.html` | `/funding` | Funding resources + "intro to impact investors" form |
 | `Community.dc.html` | `/community` | Meetups, WhatsApp group join form, other communities |
@@ -105,8 +105,8 @@ The original files are in the design export (or ask Marcel for the originals). O
 - Common layout: header → light band with breadcrumb ("How can we help? / X"), H1 and intro → two columns (resources list + form card with navy border) → footer. Stacks on mobile.
 - The resource lists on these pages are hand-picked subsets of `London.md`. Pull them from the same data by name or tag if practical.
 - Forms and their fields:
-  - **Careers** (coaching request): name, email, LinkedIn (optional), "Where are you now?" (select), what they'd like help with.
-  - **Build:** name, email, organisation, type (select), stage (select), budget (select), needs (checkbox chips: Advice, Design, Website or app, Data or AI, Not sure yet), problem description.
+  - **Careers** ("Get career advice"): name, email, LinkedIn (optional), "Where are you now?" (select), area of interest (optional), what they'd like advice on.
+  - **Build:** "Get help with your project": name, email, organisation, you are… (select, no preselection), stage (select, no preselection), needs (checkbox chips: one-off advice, ongoing advice or consulting, someone to build it, technical co-founder, hiring tech talent, design, data or AI, not sure yet), project description. No offer cards above the form; the sidebar lists "People who can build it" and "Free and volunteer help".
   - **Funding** (investor intro): name, email, venture name + website, stage (select), what they're looking for.
   - **Community** (WhatsApp join): name, mobile number, LinkedIn URL, what brings them (optional), consent checkbox linking to the code of conduct.
   - **Contact:** name, email, subject, message.

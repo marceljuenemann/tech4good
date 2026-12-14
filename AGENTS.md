@@ -61,7 +61,7 @@ backend/forms.php            # planned: deployed separately to the PHP host, not
 Conventions:
 
 - In-site links go through `url()` from `config.ts`, so the site still works if it's hosted under a sub-path.
-- Every form uses `FormShell`, which adds the endpoint, the hidden `form` name and the spam-trap field.
+- Every form uses `FormShell`, which adds the endpoint, the hidden `form` name, the spam-trap field and a privacy note under the button ("Our privacy policy applies.", or with `sharedWithVolunteers` — Careers, Build — that we may forward the details to volunteers who can help). The homepage newsletter form has the same short note.
 - Help-page resource lists are hard-coded in each page for now (marked TODO); pick them from `London.md` instead.
 - Scripts are small `<script>` blocks in the component that needs them. `BaseLayout` adds a `js` class to `<html>`, so the CSS can hide JS-only controls (carousel buttons, resource filters, mobile menu) when scripts don't run.
 

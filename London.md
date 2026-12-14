@@ -103,6 +103,7 @@ Resources focused on specific causes.
 - 🟢 [**LIaiSE**](https://liaiseai.xyz/) — London Interface for AI Safety; mentoring, events and reading lists for people moving into AI safety, plus helping researchers communicate with policymakers
 - 🟢 [**LISA**](https://www.safeai.org.uk/) — London Initiative for Safe AI; coworking and research hub for AI safety in Shoreditch
 - 🟡 [**BlueDot Impact**](https://bluedot.org/) — Free courses on AI safety and governance, based in London
+- 🟡 [**Successif**](https://www.successif.org/) — Free career support (workshops, mentoring, mock interviews, opportunity matching) for mid-career professionals moving into AI safety and governance
 - 🟡 [**AI Security Institute**](https://www.aisi.gov.uk/) — UK government body researching AI safety; hiring regularly
 - 🟡 [**Ada Lovelace Institute**](https://www.adalovelaceinstitute.org/) — Independent research institute on making data and AI work for people and society
 
@@ -188,6 +189,8 @@ Resources focused on specific causes.
 - 🟢 [**Escape the City**](https://www.escapethecity.org/) — Curated purposeful jobs, courses and events for professionals looking for more meaningful work
 - 🟢 [**80,000 Hours**](https://80000hours.org/) — Career advice and job board aligned with Effective Altruism; many AI safety roles
 - 🟢 [**High Impact Professionals**](https://www.highimpactprofessionals.org/) — Impact Accelerator Program, talent directory and job board for professionals moving into high-impact careers
+- 🟡 [**Probably Good**](https://probablygood.org/) — Impact-focused job board across cause areas (1,000+ roles, email alerts), career guides and free 1-on-1 advising
+- 🟡 [**CharityJob**](https://www.charityjob.co.uk/) — The UK's main job board for charities, social enterprises and the voluntary sector, including digital, data and developer roles
 
 ## Volunteering
 

@@ -12,9 +12,10 @@ const lists = [
     items: [
       { name: 'Escape the City', url: 'https://www.escapethecity.org/', description: 'Curated purpose-driven jobs, courses and events.' },
       { name: '80,000 Hours', url: 'https://80000hours.org/', description: 'Career advice and a job board, with many AI safety roles.' },
+      { name: 'Probably Good', url: 'https://probablygood.org/', description: 'Big impact job board across causes, plus free one-to-one career advising.' },
       { name: 'High Impact Professionals', url: 'https://www.highimpactprofessionals.org/', description: 'Accelerator, talent directory and job board for impact careers.' },
       { name: 'Climatebase', url: 'https://climatebase.org/', description: 'Climate job board with many London roles.' },
-      { name: 'Diversity in Tech', url: 'https://www.diversityintech.co.uk/', description: 'Career advice and jobs for diverse UK tech talent.' },
+      { name: 'CharityJob', url: 'https://www.charityjob.co.uk/', description: 'The UK’s main charity job board, including digital, data and developer roles.' },
     ],
   },
   {
@@ -23,14 +24,17 @@ const lists = [
       { name: 'Work on Climate', url: 'https://workonclimate.org/', description: 'Community and resources for climate careers.' },
       { name: 'Terra.do', url: 'https://terra.do/', description: 'Climate courses and a career community.' },
       { name: 'BlueDot Impact', url: 'https://bluedot.org/', description: 'Free AI safety and governance courses.' },
+      { name: 'Successif', url: 'https://www.successif.org/', description: 'Free career support for mid-career professionals moving into AI safety.' },
       { name: 'Founders and Coders', url: 'https://www.foundersandcoders.com/', description: 'Free peer-led coding bootcamp with a tech-for-good focus.' },
       { name: 'CodeYourFuture', url: 'https://www.codeyourfuture.io/', description: 'Free coding training for refugees and low-income learners.' },
+      { name: 'Diversity in Tech', url: 'https://www.diversityintech.co.uk/', description: 'Career advice and inclusive employers in UK tech.' },
     ],
   },
   {
     title: 'Try it out first',
     items: [
       { name: 'Reach Volunteering', url: 'https://reachvolunteering.org.uk/', description: 'Skilled volunteering with charities, many roles in IT and data.' },
+      { name: 'Digital Boost', url: 'https://digitalboost.org.uk/', description: 'Mentor small charities and businesses on digital, a session at a time.' },
       { name: 'For Good First Issue', url: 'https://forgoodfirstissue.github.com/', description: 'Social-good open-source projects looking for contributors.' },
     ],
   },
@@ -40,7 +44,7 @@ const lists = [
 <BaseLayout title="Careers in Tech for Good" current="help">
   <PageIntro title="Careers in Tech for Good" crumb="Careers">
     Whether you’re moving into impact work, moving into tech, or just starting out — here’s where to
-    look, and how we can help you think it through.
+    look, and someone to talk it through with.
   </PageIntro>
 
   <section class="body">
@@ -50,11 +54,17 @@ const lists = [
         <a href={url('/resources/')} class="more-link">See all resources →</a>
       </div>
 
-      <FormShell name="careers" labelledby="coach-title" class="side">
-        <span class="badge badge-yellow">Free</span>
-        <h2 id="coach-title">Book a career coaching session</h2>
+      <FormShell
+        name="careers"
+        labelledby="advice-title"
+        class="side"
+        sharedWithVolunteers
+        sentText="We’ll look for someone in the community who can help, and get back to you by email."
+      >
+        <h2 id="advice-title">Get career advice</h2>
         <p class="intro">
-          Tell us a little about yourself and we’ll try to match you with a volunteer coach from the community.
+          Tell us a bit about yourself and we’ll try to connect you with someone in the community who works in
+          impact tech.
         </p>
         <label class="field">Name<input class="input" type="text" name="name" autocomplete="name" required /></label>
         <label class="field">Email<input class="input" type="email" name="email" autocomplete="email" required /></label>
@@ -73,11 +83,14 @@ const lists = [
           </select>
         </label>
         <label class="field">
-          What would you like help with?
+          <span>Which area interests you? <span class="optional">(optional)</span></span>
+          <input class="input" type="text" name="area" placeholder="e.g. climate, health, AI safety" />
+        </label>
+        <label class="field">
+          What would you like advice on?
           <textarea class="input" name="message" rows="4" required></textarea>
         </label>
-        <button type="submit" class="btn btn-primary btn-lg">Request a session</button>
-        <p class="note">Coaches are volunteers, so we can’t promise a match — but we’ll always reply.</p>
+        <button type="submit" class="btn btn-primary btn-lg">Get career advice</button>
       </FormShell>
     </div>
   </section>

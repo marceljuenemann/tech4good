@@ -3,7 +3,7 @@
 //
 // Example result:
 //
-//   Subject: [Tech for Good] Book a career coaching session – Jane Doe
+//   Subject: [Tech for Good] Get career advice – Jane Doe
 //   Reply-To: jane@example.com
 //
 //   Name: Jane Doe
@@ -11,7 +11,7 @@
 //   LinkedIn profile: https://linkedin.com/in/jane
 //   Where are you now? Working in tech, want more impact
 //
-//   What would you like help with?
+//   What would you like advice on?
 //   I've been a backend developer for six years and …
 //
 //   --
@@ -63,7 +63,8 @@ export function formatFormEmail(form: HTMLFormElement): FormEmail {
       continue;
     }
 
-    const value = el instanceof HTMLSelectElement ? (el.selectedOptions[0]?.text ?? '') : el.value;
+    // A select's text, unless it's still on an empty placeholder option ("Choose one").
+    const value = el instanceof HTMLSelectElement ? (el.value ? (el.selectedOptions[0]?.text ?? '') : '') : el.value;
     if (value.trim()) addAnswer(labelText(el), value.trim(), el instanceof HTMLTextAreaElement);
   }
   flushShort();

@@ -5,27 +5,32 @@ import LinkList from '../components/LinkList.astro';
 import FormShell from '../components/FormShell.astro';
 import { url } from '../config';
 
-const offers = [
-  {
-    title: 'Pro bono advice',
-    text: 'A free first conversation to shape your idea: scope, tech choices, build-or-buy, and what it might realistically cost.',
-  },
-  {
-    title: 'Intros to builders',
-    text: 'We’ll introduce you to developers, designers and data people in the community who want to work on things that matter.',
-  },
-  {
-    // TODO: decide whether pay-what-you-can is offered publicly or "on request".
-    title: 'Pay-what-you-can builds',
-    text: 'For the right project, we can build it with you — priced on what your organisation can afford.',
-    highlight: true,
-  },
+const youAre = ['Early-stage founder', 'Charity', 'Non-profit or CIC', 'Social enterprise', 'Something else'];
+
+const stages = ['Just an idea', 'Have a plan', 'Building something', 'Up and running, need to improve or grow it'];
+
+const needs = [
+  'One-off advice',
+  'Ongoing advice or consulting',
+  'Someone to build it',
+  'A technical co-founder',
+  'Hiring tech talent',
+  'Design',
+  'Data or AI',
+  'Not sure yet',
 ];
 
-const needs = ['Advice', 'Design', 'Website or app', 'Data or AI', 'Not sure yet'];
+// TODO: pick these from London.md by name (see AGENTS.md).
+const builders = [
+  { name: 'Outlandish', url: 'https://outlandish.com/', description: 'London worker co-op building digital tools for social change.' },
+  { name: 'Poteris', url: 'https://poteris.co.uk/', description: 'Not-for-profit tech collective working with charities and campaigners.' },
+  { name: 'Common Knowledge', url: 'https://commonknowledge.coop/', description: 'Co-op building software and digital tools for progressive organisations.' },
+  { name: 'CoTech', url: 'https://www.coops.tech/hire', description: 'UK network of tech co-ops: send one brief, get matched with the right co-op.' },
+  { name: 'Tison', url: 'https://tison.io/', description: 'CTO-led MVP builds for founders; also helps companies hire tech talent.' },
+];
 
 // TODO: pick these from London.md by name (see AGENTS.md).
-const otherHelp = [
+const freeHelp = [
   { name: 'Tech To The Rescue', url: 'https://www.techtotherescue.org/', description: 'Connects nonprofits with tech companies and funders.' },
   { name: 'DataKind UK', url: 'https://datakind.org.uk/', description: 'Volunteer data scientists for charities.' },
   { name: 'CAST', url: 'https://www.wearecast.org.uk/', description: 'Helps charities use digital to deliver their missions.' },
@@ -37,60 +42,33 @@ const otherHelp = [
 
 <BaseLayout title="Build your idea" current="help">
   <PageIntro title="Build your idea" crumb="Build your idea">
-    For charities, <span class="nowrap">non-profits</span>, social enterprises and impact founders. We’ll connect you with people
-    who love building for impact — and help you work out what you actually need.
+    For founders, charities, <span class="nowrap">non-profits</span> and social enterprises with an idea or a project that
+    needs tech.
   </PageIntro>
-
-  <section class="offers-section">
-    <ol class="container offers">
-      {
-        offers.map((offer, i) => (
-          <li class:list={['offer', { highlight: offer.highlight }]}>
-            <span class="num" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h2>{offer.title}</h2>
-            <p>{offer.text}</p>
-          </li>
-        ))
-      }
-    </ol>
-  </section>
 
   <section class="body">
     <div class="container split">
-      <FormShell name="build" labelledby="build-title" class="main">
-        <h2 id="build-title">Tell us about your project</h2>
+      <FormShell name="build" labelledby="build-title" class="main" sharedWithVolunteers>
+        <h2 id="build-title">Get help with your project</h2>
+        <p class="intro">
+          Tell us what you’re working on and we’ll try to connect you with someone in our community who can help.
+        </p>
         <div class="field-grid">
           <label class="field">Name<input class="input" type="text" name="name" autocomplete="name" required /></label>
           <label class="field">Email<input class="input" type="email" name="email" autocomplete="email" required /></label>
           <label class="field">Organisation or project<input class="input" type="text" name="organisation" autocomplete="organization" /></label>
           <label class="field">
-            You are a…
+            You are…
             <select class="input" name="type">
-              <option>Charity</option>
-              <option>Non-profit or CIC</option>
-              <option>Social enterprise</option>
-              <option>Early-stage impact founder</option>
-              <option>Something else</option>
+              <option value="">Choose one</option>
+              {youAre.map((option) => <option>{option}</option>)}
             </select>
           </label>
           <label class="field">
             Where are you at?
             <select class="input" name="stage">
-              <option>Just an idea</option>
-              <option>Have a plan</option>
-              <option>Building something</option>
-              <option>Already running, need to improve it</option>
-            </select>
-          </label>
-          <label class="field">
-            Budget
-            <select class="input" name="budget">
-              <option>No budget yet</option>
-              <option>A small budget</option>
-              <option>A defined budget</option>
-              <option>Prefer to discuss</option>
+              <option value="">Choose one</option>
+              {stages.map((option) => <option>{option}</option>)}
             </select>
           </label>
         </div>
@@ -108,14 +86,15 @@ const otherHelp = [
           </div>
         </fieldset>
         <label class="field">
-          Describe the problem you’re solving
+          Tell us about your project
           <textarea class="input" name="message" rows="5" required></textarea>
         </label>
-        <button type="submit" class="btn btn-primary btn-lg submit">Send project details</button>
+        <button type="submit" class="btn btn-primary btn-lg submit">Send</button>
       </FormShell>
 
       <aside class="side other-help" aria-label="Other places to get help">
-        <LinkList title="Other places to get help" items={otherHelp} headingSize="sm" />
+        <LinkList title="People who can build it" items={builders} headingSize="sm" />
+        <LinkList title="Find volunteers" items={freeHelp} headingSize="sm" />
         <a href={url('/resources/')} class="more-link">See all resources →</a>
       </aside>
     </div>
@@ -123,49 +102,6 @@ const otherHelp = [
 </BaseLayout>
 
 <style>
-  .offers-section {
-    padding-top: 64px;
-  }
-
-  .offers {
-    list-style: none;
-    margin-top: 0;
-    margin-bottom: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-
-  .offer {
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .offer.highlight {
-    background: var(--soft-yellow);
-  }
-
-  .num {
-    font-family: var(--font-heading);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--link);
-  }
-
-  .offer h2 {
-    font-size: 24px;
-  }
-
-  .offer p {
-    font-size: 16px;
-    line-height: 1.55;
-    color: var(--muted);
-  }
-
   .body {
     padding: 64px 0 96px;
   }
@@ -183,7 +119,7 @@ const otherHelp = [
     flex-basis: 360px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 32px;
     align-items: flex-start;
   }
 

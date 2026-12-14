@@ -109,6 +109,7 @@ const helpCards = [
           <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
           <button type="submit" class="btn btn-yellow">Subscribe</button>
         </div>
+        <p class="nl-note">Our <a href={links.privacy}>privacy policy</a> applies.</p>
       </form>
     </div>
   </section>
@@ -270,6 +271,15 @@ const helpCards = [
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .nl-note {
+    font-size: 14px;
+    color: var(--on-navy-muted);
+  }
+
+  .nl-note a {
+    color: inherit;
   }
 
   .nl-form label {

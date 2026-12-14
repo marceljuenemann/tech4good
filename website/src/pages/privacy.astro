@@ -21,7 +21,7 @@ const email = site.contactEmail;
     <p>
       {site.name} is a volunteer-run community. This website is provided by <strong>{site.provider.name}</strong>,
       which is responsible for the personal data collected through it (the “data controller”). You’ll find its company
-      details on our <a href={url('/contact/#legal')}>contact page</a>. For anything about your data, email
+      details on our <a href={url('/contact/#legal')}>contact page</a>. For anything about your data, email{' '}
       <a href={`mailto:${email}`}>{email}</a>.
     </p>
 
@@ -29,17 +29,24 @@ const email = site.contactEmail;
     <ul>
       <li>
         <strong>Forms.</strong> When you send one of our forms, we receive what you typed in: usually your name, email
-        address and message, plus the details that form asks for (for example a LinkedIn profile on the
-        <a href={url('/careers/')}>careers</a> form, information about your organisation or venture on the
+        address and message, plus the details that form asks for (for example a LinkedIn profile on the{' '}
+        <a href={url('/careers/')}>careers</a> form, information about your organisation or venture on the{' '}
         <a href={url('/build/')}>build</a> and <a href={url('/funding/')}>funding</a> forms, or a mobile number to join
         our WhatsApp group). The form is delivered to us as an email.
       </li>
       <li>
-        <strong>Newsletter.</strong> If you sign up, we keep your email address on our mailing list.
+        <strong>Newsletter.</strong> If you sign up, we keep your email address on our mailing list. Mailchimp also tells
+        us whether you opened each newsletter and which links you clicked, so we can see what’s useful.
       </li>
       <li>
-        <strong>Nothing else.</strong> We don’t use analytics, tracking cookies or advertising. Our fonts and images are
-        served from this website, not from third parties.
+        <strong>Visit statistics.</strong> We use Umami to count visits to this website: which pages are viewed, which
+        links and forms are used, which website you came from, and your browser, type of device and country. Umami
+        doesn’t use cookies or store anything on your device, and it doesn’t keep your IP address, so we can’t use these
+        statistics to identify you.
+      </li>
+      <li>
+        <strong>Nothing else.</strong> We don’t use tracking cookies or advertising. Our fonts and images are served from
+        this website, not from third parties.
       </li>
     </ul>
     <p>
@@ -61,8 +68,9 @@ const email = site.contactEmail;
       <li>To send you our newsletter, if you signed up. Every email has an unsubscribe link.</li>
     </ul>
     <p>
-      We rely on your consent for the newsletter, mailing list and WhatsApp group (you can withdraw it at any time), and
-      on our legitimate interest in answering the messages you send us for everything else.
+      We rely on your consent for the newsletter (including seeing whether you open it), mailing list and WhatsApp group (you can withdraw it at any time), and
+      on our legitimate interest in answering the messages you send us, and in understanding how our website is used,
+      for everything else.
     </p>
 
     <h2>Who else handles it</h2>
@@ -71,26 +79,31 @@ const email = site.contactEmail;
       <li><strong>GitHub Pages</strong> (GitHub, Inc., USA) hosts the website.</li>
       <li><strong>goneo</strong> (Germany) runs the small script that turns your form into an email and sends it.</li>
       <li>Our <strong>email provider</strong> stores the emails we receive.</li>
+      <li><strong>Umami</strong> (Umami Software, Inc., USA) collects the visit statistics and stores them in the EU.</li>
       <li><strong>Mailchimp</strong> (Intuit Inc., USA) stores our mailing list and sends the newsletter.</li>
     </ul>
+    <p>
+      Some of these companies are based in the USA, so your data may be stored or processed there. They protect it with
+      the safeguards UK data protection law requires, such as the UK–US data bridge or standard contract clauses.
+    </p>
 
     <h2>How long we keep it</h2>
     <p>
       We keep form messages until you ask us to delete them. You stay on the mailing list or in the WhatsApp group until
-      you unsubscribe or leave.
+      you unsubscribe or leave. Visit statistics are deleted after six months.
     </p>
 
     <h2>Your rights</h2>
     <p>
-      You can ask us to show you the data we hold about you, correct it, or delete it, and you can object to how we use
-      it. Just email <a href={`mailto:${email}`}>{email}</a>. If you’re not happy with how we handle your data, you can
+      You can ask us to show you the data we hold about you, give you a copy, correct it, delete it, or limit how we use
+      it, and you can object to how we use it. Just email <a href={`mailto:${email}`}>{email}</a>. If you’re not happy with how we handle your data, you can
       complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.
     </p>
 
     <h2>Other websites</h2>
     <p>
-      We link to other websites, such as <a href={links.luma}>Luma</a> for our events,
-      <a href={links.openCollective}>Open Collective</a> for donations and the organisations in our
+      We link to other websites, such as <a href={links.luma}>Luma</a> for our events,{' '}
+      <a href={links.openCollective}>Open Collective</a> for donations and the organisations in our{' '}
       <a href={url('/resources/')}>resource list</a>. They have their own privacy policies.
     </p>
 

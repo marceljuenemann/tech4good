@@ -35,8 +35,14 @@ export const links = {
 // forms to dummy mode: they print the email to the browser console instead of sending it.
 export const formEndpoint = 'https://marcel-juenemann.de/techforgood/backend/forms.php';
 
-// TODO: the newsletter provider's embedded-form signup address.
-export const newsletterEndpoint = '#todo-newsletter';
+// Umami Cloud analytics: cookie-free, so no consent banner. Nothing loads while websiteId is empty.
+// Only visits on `domains` are counted (not localhost or previews). See components/Analytics.astro.
+export const analytics = {
+  // From Umami Cloud (EU region): Settings → Websites → Edit. Empty = no analytics.
+  websiteId: 'fcf19c9d-6812-4a9f-a634-cfe1532a9955',
+  scriptUrl: 'https://cloud.umami.is/script.js',
+  domains: 'techforgood.london',
+};
 
 /** Prefix an in-site path with the configured base (needed if hosted under a sub-path). */
 export function url(path: string): string {

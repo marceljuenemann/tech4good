@@ -1,0 +1,27 @@
+---
+// Umami analytics (cookie-free, nothing stored on the visitor's device; see AGENTS.md).
+// Page views are counted by Umami's script. Clicks on links to other sites (Luma, WhatsApp,
+// Open Collective, the resources, email links) are counted as "outbound-link-click" events with
+// the link's address, and forms report "form-sent" (FormShell). Renders nothing until
+// analytics.websiteId is set in config.ts. Place it at the end of <body>, after all links.
+import { analytics } from '../config';
+
+const { websiteId, scriptUrl, domains } = analytics;
+---
+
+{
+  websiteId && (
+    <>
+      <script is:inline defer src={scriptUrl} data-website-id={websiteId} data-domains={domains} />
+      {/* Umami counts clicks on elements with data-umami-event; tag every link that leaves the site. */}
+      <script is:inline>
+        for (const a of document.querySelectorAll('a[href]')) {
+          if (a.host === location.host || a.hasAttribute('data-umami-event')) continue;
+          if (!/^(https?|mailto):$/.test(a.protocol)) continue;
+          a.setAttribute('data-umami-event', 'outbound-link-click');
+          a.setAttribute('data-umami-event-url', a.href);
+        }
+      </script>
+    </>
+  )
+}

@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import NextMeetup from '../components/NextMeetup.astro';
-import { links, newsletterEndpoint, url } from '../config';
+import FormShell from '../components/FormShell.astro';
+import { links, url } from '../config';
 
 // Inline stroke icons (24×24 viewBox), drawn in yellow on a navy square.
 const helpCards = [
@@ -103,14 +104,21 @@ const helpCards = [
         <h2 id="newsletter-title">Stay in the loop</h2>
         <p>Join our mailing list to hear about new meetups, resources and opportunities from the community.</p>
       </div>
-      <form class="nl-form" method="post" action={newsletterEndpoint} aria-labelledby="newsletter-title">
+      {/* Until we pick a newsletter provider, a signup is emailed to us like any other form. */}
+      <FormShell
+        name="newsletter"
+        plain
+        class="nl-form"
+        labelledby="newsletter-title"
+        subject="Newsletter signup"
+        sentText="You’re on our mailing list now. Every email has an unsubscribe link."
+      >
         <label for="nl-email">Email address</label>
         <div class="nl-row">
           <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
           <button type="submit" class="btn btn-yellow">Subscribe</button>
         </div>
-        <p class="nl-note">Our <a href={links.privacy}>privacy policy</a> applies.</p>
-      </form>
+      </FormShell>
     </div>
   </section>
 
@@ -271,7 +279,7 @@ const helpCards = [
     color: var(--on-navy-muted);
   }
 
-  .nl-form {
+  .newsletter :global(.nl-form) {
     flex: 1 1 440px;
     min-width: 0;
     display: flex;
@@ -279,16 +287,25 @@ const helpCards = [
     gap: 8px;
   }
 
-  .nl-note {
+  /* FormShell's privacy note and "sent" message, on navy. */
+  .newsletter :global(.nl-form .form-privacy) {
     font-size: 14px;
     color: var(--on-navy-muted);
   }
 
-  .nl-note a {
+  .newsletter :global(.nl-form .form-privacy a) {
     color: inherit;
   }
 
-  .nl-form label {
+  .newsletter :global(.nl-form .sent-title) {
+    color: var(--white);
+  }
+
+  .newsletter :global(.nl-form .sent-text) {
+    color: var(--on-navy-muted);
+  }
+
+  .newsletter label {
     font-size: 14px;
     font-weight: 600;
     color: var(--on-navy-muted);

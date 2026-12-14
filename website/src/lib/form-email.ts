@@ -93,8 +93,9 @@ function cleanText(node: Element): string {
   return (copy.textContent ?? '').replace(/\s+/g, ' ').trim().replace(/:$/, '');
 }
 
-/** The form's heading (aria-labelledby) or aria-label. */
+/** The form's data-subject, its heading (aria-labelledby) or its aria-label. */
 function formTitle(form: HTMLFormElement): string {
+  if (form.dataset.subject) return form.dataset.subject;
   const headingId = form.getAttribute('aria-labelledby');
   const heading = headingId ? document.getElementById(headingId) : null;
   return (heading ? cleanText(heading) : form.getAttribute('aria-label')) || 'Website form';

@@ -34,9 +34,9 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 | Events | Next-meetup card generated **at build time from Luma's public iCal feed**. No Luma API (it needs a paid plan). |
 | Forms | Sent **in the background with JavaScript** (`fetch`, cross-origin with CORS) to a **small PHP script on Marcel's existing web host**, which emails Marcel. The form card then shows a "sent" message in place, or an error, without leaving the page (decided 2026-12-09, instead of a page redirect). Without JavaScript the form still posts to the same endpoint as a normal page load. |
 | Spam | Hidden spam-trap (honeypot) field on every form. Add Cloudflare Turnstile only if spam gets through. |
-| Newsletter | The provider's **public embedded-form signup address**, posted to directly from HTML. No API key in the site. The provider handles double opt-in. Our own mailing list, **not Luma's newsletters**: we own the list and the consent, and Luma's weekly send limit is kept for event invites. Provider not chosen yet (e.g. Buttondown, Mailchimp, Brevo). |
+| Newsletter | The provider's **public embedded-form signup address**, posted to directly from HTML. No API key in the site. The provider handles double opt-in. Our own mailing list, **not Luma's newsletters**: we own the list and the consent, and Luma's weekly send limit is kept for event invites. Provider not chosen yet (e.g. Buttondown, Mailchimp, Brevo). **Until then** (decided 2026-12-14) the homepage signup is a normal `FormShell` form (`newsletter`) that emails Marcel, who adds people by hand. |
 | Fonts | **Self-hosted** (e.g. Fontsource): Quicksand 600/700 and Inter 400–700. No Google Fonts CDN, for privacy and speed. |
-| Analytics | None for now. If added, use something cookie-free (e.g. Plausible). |
+| Analytics | **Umami Cloud** (free Hobby plan, EU region; decided 2026-12-14): open source, cookie-free and stores nothing on the device, so no consent banner. Chosen over Plausible (paid) and GoatCounter (basic). Counts page views, outbound link clicks and sent forms. Ad blockers hide some visitors. |
 | Form handling | Marcel answers every form himself for now. Don't build routing, queues or a CRM; optimise only if volume grows. |
 
 ## Layout
@@ -44,14 +44,15 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 ```
 website/                     # the Astro site
   src/
-    config.ts                # links, placeholders (marked TODO), form/newsletter endpoints, url() helper
+    config.ts                # links, placeholders (marked TODO), form endpoint, analytics, url() helper
     assets/                  # logo, wordmark logo, carousel photos (optimised at build time)
-    components/              # Logo, Header, Footer, Hero (carousel), NextMeetup, PageIntro, LinkList, FormShell
+    components/              # Logo, Header, Footer, Hero (carousel), NextMeetup, PageIntro, LinkList, FormShell, Analytics
     layouts/BaseLayout.astro # <head>, skip link, header, footer
     pages/                   # index, careers, build, funding, community, contact, resources, privacy
     data/photos.ts           # carousel photos + alt text (any number)
     data/events.ts           # reads events.json (generated, gitignored) and picks the next meetup
     lib/resources-markdown.mjs  # Markdown plugin for London.md: 🟢/🟡 markers → classes, build check
+    lib/analytics.ts         # trackEvent(): custom Umami events, a no-op when the tracker isn't loaded
     styles/global.css        # tokens (CSS custom properties), base styles, buttons, form styles
   scripts/fetch-events.mjs   # Luma iCal feed → src/data/events.json
 backend/                     # forms.php + README: deployed by hand to Marcel's goneo web space, not to GitHub Pages
@@ -61,7 +62,7 @@ backend/                     # forms.php + README: deployed by hand to Marcel's 
 Conventions:
 
 - In-site links go through `url()` from `config.ts`, so the site still works if it's hosted under a sub-path.
-- Every form uses `FormShell`, which adds the endpoint, the hidden `form` name, the spam-trap field and a privacy note under the button ("Our privacy policy applies.", or with `sharedWithVolunteers` — Careers, Build, Funding — that we may forward the details to volunteers who can help). The homepage newsletter form has the same short note.
+- Every form uses `FormShell`, which adds the endpoint, the hidden `form` name, the spam-trap field and a privacy note under the button ("Our privacy policy applies.", or with `sharedWithVolunteers` — Careers, Build, Funding — that we may forward the details to volunteers who can help). The homepage newsletter form uses it too, with `plain` (no white card; the page styles it for the navy band) and `subject` ("Newsletter signup" instead of the heading).
 - Help-page resource lists are hard-coded in each page for now (marked TODO); pick them from `London.md` instead.
 - Scripts are small `<script>` blocks in the component that needs them. `BaseLayout` adds a `js` class to `<html>`, so the CSS can hide JS-only controls (carousel buttons, resource filters, mobile menu) when scripts don't run.
 
@@ -91,6 +92,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
   - The feed has no URL field: the event link is taken from the description, the venue from the first part of `LOCATION`. No venue → shown as "Online".
 - **Resources page:** `London.md` rendered as one readable list with a contents navigation, no JavaScript. See "Resource data" above.
 - **Links:** in-site links to "How can we help?" go to `/#help`, not to the top of the homepage.
+- **Analytics:** `Analytics.astro` (end of `<body>`, from `BaseLayout`) loads Umami's script when `analytics.websiteId` in `config.ts` is set; `data-domains` limits counting to techforgood.london, so local and preview visits aren't counted. It tags every link that leaves the site (other host, `http(s)` or `mailto`) with `data-umami-event="outbound-link-click"` and the URL, and Umami counts the clicks. `FormShell` reports `form-sent` with the form name after a successful send. New events go through `trackEvent()` in `src/lib/analytics.ts`.
 - **Footer:** three link columns of three (Get involved, Explore, Support) and a bottom line "Website provided by HTTP 403 Limited · hello@techforgood.london" (`site.provider`, `site.contactEmail`); the company name links to the legal information on the Contact page (`/contact/#legal`: company name, number, registered office, email, and a disclaimer for third-party links). No © line: the community isn't a legal entity, so the company that runs the site is named instead (decided 2026-12-14).
 
 ## Forms backend (`backend/forms.php`)
@@ -109,12 +111,12 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 - Honeypot field (`website`), visually hidden, `tabindex="-1"`, `autocomplete="off"`. If it's filled in, answer as if it worked and drop the submission (the script already skips sending then).
 - Use `_body` as the email text, `_subject` as the subject (prefixed, length-limited, line breaks removed) and `_reply_to` as Reply-To after checking it's a valid address.
 - Respond with JSON (`{"ok": true}` / `{"ok": false}` and a 4xx/5xx status). For a request without `Accept: application/json` (no JavaScript), build the email from the raw fields instead and answer with a small "Thanks, your message was sent" page linking back to the form (only if the referring page is on the site's own origin). Changed from a 303 redirect: the page reloading with an empty form would look as if nothing happened.
-- Newsletter checkbox (`newsletter` field, Resources form so far): for now it just shows up in the email and Marcel signs the person up by hand. Later the PHP script could add them through the newsletter provider's API (double opt-in).
+- Newsletter signups (the homepage `newsletter` form, and the `newsletter` checkbox on the Resources form): for now it just shows up in the email and Marcel signs the person up by hand. Later the PHP script could add them through the newsletter provider's API (double opt-in).
 - The Community form ("Join the community": mailing list and/or WhatsApp group) collects an email and/or a mobile number, and the Resources form can opt people into the newsletter. Keep only what's needed, and describe it in the privacy policy.
 
 ## Privacy policy (`/privacy/`)
 
-Written 2026-12-14, kept deliberately short. HTTP 403 Limited (`site.provider.name`) is named as data controller; contact is `site.contactEmail`. It says there's **no analytics and no tracking cookies**: update it when analytics is added (see Decisions), and whenever a form starts collecting something new, or a new third-party service is used ("Who else handles it" already names Mailchimp, the planned newsletter provider: change it if that changes). Form messages are kept until someone asks for deletion (decided 2026-12-14). Company details aren't repeated: it links to `/contact/#legal`. Change the "Last updated" date at the top of `privacy.astro` with every change.
+Written 2026-12-14, kept deliberately short. HTTP 403 Limited (`site.provider.name`) is named as data controller; contact is `site.contactEmail`. It describes the **Umami visit statistics** (no cookies, IP not kept, stored in the EU, deleted after six months) and says there are no tracking cookies: update it if analytics changes (see Decisions), and whenever a form starts collecting something new, or a new third-party service is used ("Who else handles it" already names Mailchimp, the planned newsletter provider: change it if that changes). It says Mailchimp's open and click tracking is on (wanted, covered by the newsletter consent): change it if that's turned off. Form messages are kept until someone asks for deletion (decided 2026-12-14). HTTP 403 Limited is registered with the ICO; the number isn't shown, as it isn't required. Company details aren't repeated: it links to `/contact/#legal`. Change the "Last updated" date at the top of `privacy.astro` with every change.
 
 ## Accessibility and performance
 

@@ -18,8 +18,9 @@ export const links = {
   resourcesSource: 'https://github.com/marceljuenemann/tech4good/blob/main/London.md',
 };
 
-// TODO: the PHP form endpoint. Until it exists, forms post nowhere useful.
-export const formEndpoint = '#todo-form-endpoint';
+// The PHP form endpoint (backend/forms.php on goneo). A value starting with "#" switches the
+// forms to dummy mode: they print the email to the browser console instead of sending it.
+export const formEndpoint = 'https://marcel-juenemann.de/techforgood/backend/forms.php';
 
 // TODO: the newsletter provider's embedded-form signup address.
 export const newsletterEndpoint = '#todo-newsletter';

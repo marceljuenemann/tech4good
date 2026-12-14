@@ -7,10 +7,8 @@ import { resourcesPlugin } from './src/lib/resources-markdown.mjs';
 // outside this project, so the dev server has to be told to watch it.
 const londonMd = decodeURIComponent(new URL('../London.md', import.meta.url).pathname);
 
-// TODO: set `site` once the domain is decided. If hosting at
-// <user>.github.io/<repo> instead of a custom domain, also set `base`.
 export default defineConfig({
-  site: 'https://example.org',
+  site: 'https://tech4good.london',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   markdown: { processor: satteri({ mdastPlugins: [resourcesPlugin] }) },

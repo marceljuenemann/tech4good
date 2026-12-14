@@ -22,7 +22,7 @@ A simple, fast, mostly static website for a volunteer-run London community. Its 
 | `Community.dc.html` | `/community` | Meetups, WhatsApp group join form, other communities |
 | `Contact.dc.html` | `/contact` | "Something else" — general contact form |
 | `Resources.dc.html` | `/resources` | Full resource directory with search, filters, and "propose an edit" form |
-| `About.dc.html` | `/about` | Founding story, what we do, organisers, Open Collective, partners |
+| `About.dc.html` | ~~`/about`~~ | Dropped (2026-12-14): the founding story is the homepage's "Our story" section (`/#about`) instead. No organisers, partners or "what we do" sections. |
 
 ### Homepage sections (in order)
 
@@ -68,7 +68,7 @@ Sizes: H1 64px (44px on mobile), page H1 52px, section H2 36–44px, card titles
 ## Assets
 
 - **Logo (icon only):** Big Ben with network nodes on navy — used in the header, hero and footer. Ideally recreate it as an SVG later; the JPG is fine for now.
-- **Logo (with wordmark):** used on the About page.
+- **Logo (with wordmark):** was used on the About page (now dropped); not used for now.
 - **Meetup photos (2):** group photo and mingling shot, used in the hero carousel. More to come; the carousel should take any number of photos.
 
 The original files are in the design export (or ask Marcel for the originals). Optimise them: responsive sizes, WebP/AVIF, `loading="lazy"` except the first hero photo.
@@ -80,7 +80,7 @@ The original files are in the design export (or ask Marcel for the originals). O
 - At the top of the page, the header shows only the nav; the brand is hidden because the hero carries the big logo.
 - After about 140px of scroll: padding shrinks (18px → 10px vertical), a shadow appears, and the brand (56px logo + "Tech for Good" in yellow Quicksand) fades and slides in.
 - Other pages always show the brand.
-- **Nav:** Events (→ Luma), How we help, Resources, About, plus a yellow pill CTA "Join the community" (→ `/community`). Mark the current page with `aria-current`.
+- **Nav:** Events (→ Luma), How we help, Resources, plus a yellow pill CTA "Join the community" (→ `/community`). Mark the current page with `aria-current`.
 - On mobile the nav should collapse into a menu (not designed yet — keep it simple).
 
 ### Hero carousel
@@ -107,7 +107,7 @@ The original files are in the design export (or ask Marcel for the originals). O
 - Forms and their fields:
   - **Careers** ("Get career advice"): name, email, LinkedIn (optional), "Where are you now?" (select), area of interest (optional), what they'd like advice on.
   - **Build:** "Get help with your project": name, email, organisation, you are… (select, no preselection), stage (select, no preselection), needs (checkbox chips: one-off advice, ongoing advice or consulting, someone to build it, technical co-founder, hiring tech talent, design, data or AI, not sure yet), project description. No offer cards above the form; the sidebar lists "People who can build it" and "Free and volunteer help".
-  - **Funding** (investor intro): name, email, venture name + website, stage (select), what they're looking for.
+  - **Funding** (investor intro): name, email, venture name, website (optional), stage (select), what they're looking for.
   - **Community** (WhatsApp join): name, mobile number, LinkedIn URL, what brings them (optional), consent checkbox linking to the code of conduct.
   - **Contact:** name, email, subject, message.
   - **Resources:** see "Propose an edit" above.
@@ -115,8 +115,8 @@ The original files are in the design export (or ask Marcel for the originals). O
 ### Footer (all pages)
 
 - Logo plus a one-line description.
-- **Get involved:** Events on Luma, Join the WhatsApp group, Follow us on LinkedIn, Contact us.
-- **Explore:** How we help, Resources, About us.
+- **Get involved:** Events on Luma, Join the community, Follow us on LinkedIn, Contact us.
+- **Explore:** How we help, Resources, Our story (→ `/#about`).
 - **Support:** Open Collective, Contribute on GitHub, Code of conduct, Privacy policy.
 - Bottom line: © year + contact email.
 
@@ -135,8 +135,7 @@ The original files are in the design export (or ask Marcel for the originals). O
 - `[PRIVACY POLICY URL]`
 - `[CONTACT EMAIL]`
 - Next meetup `[MON]`, `[DD]`, `[EVENT NAME]`, `[TIME]`, `[VENUE]` (should come from Luma instead)
-- Homepage founding-story teaser, and the About page story (3 paragraphs)
-- About page: what donations pay for; organiser names, roles and photos; partner and venue-host logos
+- Homepage "Our story" (3 paragraphs)
 - WhatsApp group invite process (manual approval assumed)
 
 ## Open decisions

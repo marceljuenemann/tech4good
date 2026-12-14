@@ -11,13 +11,13 @@ A simple, fast, mostly static website for a volunteer-run London community. Its 
 3. Make our resource directory browsable.
 4. Grow the community (WhatsApp, newsletter, LinkedIn) and take donations (Open Collective).
 
-**Status:** first front-end version built in `website/` (all eight pages, no backend yet). The design is a first draft, and more changes are expected.
+**Status:** first front-end version built in `website/` (seven pages, no backend yet). The design is a first draft, and more changes are expected.
 
 Commands (run in `website/`): `npm run dev` (local server), `npm run build` (output in `website/dist/`), `npm run check` (type check), `npm run events` (refresh the Luma events).
 
 ## Design references
 
-- `design.html` is the exported design canvas: a self-unpacking bundle of eight page mockups (Home, Careers, Build, Funding, Community, Contact, Resources, About). Open it in a browser to view it.
+- `design.html` is the exported design canvas: a self-unpacking bundle of eight page mockups (Home, Careers, Build, Funding, Community, Contact, Resources, About). Open it in a browser to view it. The About page was dropped (2026-12-14): its story is the homepage's "Our story" section (`/#about`), and the header has no About link.
 - `DESIGN_BRIEF.md` has the full page list, visual system, behaviours and placeholders.
 - The mockups are **references, not code**. Match their layout, copy and styling, but don't port the `sc-for` / `DCLogic` templating; build the pages properly in the stack below.
 - Keep the design easy to change: colours, type and spacing go in CSS custom properties, and each page section is its own component. The logo appears through a single component, so it can be swapped later.
@@ -28,7 +28,7 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 |---|---|
 | Rendering | Static multi-page site. No SPA and no client-side routing. Optional cross-document view transitions in CSS. |
 | Generator | **Astro**, outputting plain HTML. Ship JavaScript only where needed: hero carousel, header that shrinks on scroll, resource search. These are small standalone scripts, not framework islands. |
-| Hosting | **GitHub Pages**, built and deployed by **GitHub Actions**. |
+| Hosting | **GitHub Pages**, built and deployed by **GitHub Actions**. Domain: **tech4good.london** (decided 2026-12-14). |
 | Scheduled rebuild | A GitHub Actions schedule (daily) rebuilds and redeploys with no commit, so the next-meetup card stays current. Also allow manual runs (`workflow_dispatch`). |
 | Resource data | **`London.md` (repo root) is the single source of truth**: plain Markdown, rendered as the resources page and easy to edit through GitHub pull requests. It stays in the root because it's linked from elsewhere on GitHub. Changed from a YAML plan (2026-12-09): a plain list reads better than cards, and Markdown keeps the flexibility (intros, callouts, nesting, inline HTML). |
 | Events | Next-meetup card generated **at build time from Luma's public iCal feed**. No Luma API (it needs a paid plan). |
@@ -48,20 +48,20 @@ website/                     # the Astro site
     assets/                  # logo, wordmark logo, carousel photos (optimised at build time)
     components/              # Logo, Header, Footer, Hero (carousel), NextMeetup, PageIntro, LinkList, FormShell
     layouts/BaseLayout.astro # <head>, skip link, header, footer
-    pages/                   # index, careers, build, funding, community, contact, resources, about
+    pages/                   # index, careers, build, funding, community, contact, resources
     data/photos.ts           # carousel photos + alt text (any number)
     data/events.ts           # reads events.json (generated, gitignored) and picks the next meetup
     lib/resources-markdown.mjs  # Markdown plugin for London.md: 🟢/🟡 markers → classes, build check
     styles/global.css        # tokens (CSS custom properties), base styles, buttons, form styles
   scripts/fetch-events.mjs   # Luma iCal feed → src/data/events.json
-backend/forms.php            # planned: deployed separately to the PHP host, not to GitHub Pages
+backend/                     # forms.php + README: deployed by hand to Marcel's goneo web space, not to GitHub Pages
 .github/workflows/           # planned: build + deploy on push, daily scheduled rebuild
 ```
 
 Conventions:
 
 - In-site links go through `url()` from `config.ts`, so the site still works if it's hosted under a sub-path.
-- Every form uses `FormShell`, which adds the endpoint, the hidden `form` name, the spam-trap field and a privacy note under the button ("Our privacy policy applies.", or with `sharedWithVolunteers` — Careers, Build — that we may forward the details to volunteers who can help). The homepage newsletter form has the same short note.
+- Every form uses `FormShell`, which adds the endpoint, the hidden `form` name, the spam-trap field and a privacy note under the button ("Our privacy policy applies.", or with `sharedWithVolunteers` — Careers, Build, Funding — that we may forward the details to volunteers who can help). The homepage newsletter form has the same short note.
 - Help-page resource lists are hard-coded in each page for now (marked TODO); pick them from `London.md` instead.
 - Scripts are small `<script>` blocks in the component that needs them. `BaseLayout` adds a `js` class to `<html>`, so the CSS can hide JS-only controls (carousel buttons, resource filters, mobile menu) when scripts don't run.
 
@@ -98,16 +98,17 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 
 - `src/lib/form-email.ts` builds this email from a form in the browser (`formatFormEmail`).
 - **Sending (`FormShell` script):** on submit (after the browser's own validation) it POSTs all fields plus `_subject`, `_body` and `_reply_to` (the formatted email) to `formEndpoint` with `fetch`, form-encoded with only an `Accept: application/json` header, so it's a "simple" cross-origin request with no preflight. While sending, the button reads "Sending…". On success the form's contents are replaced by "Thanks, <first name>!" plus the form's `sentText` prop, and focus moves there. On failure an error box appears under the button and the answers stay filled in.
-- **Dummy mode (now):** while `formEndpoint` in `config.ts` is a `#todo` placeholder, nothing is sent: the email is printed to the browser console and the "sent" message appears after a short delay.
+- **Dummy mode:** while `formEndpoint` in `config.ts` is a `#todo` placeholder, nothing is sent: the email is printed to the browser console and the "sent" message appears after a short delay.
 - A checkbox with `data-require="<field>"` makes that field required while ticked (the newsletter checkbox requires the email). With `data-reveal` too, the field is hidden and not sent while unticked (the Community page's mailing-list and WhatsApp switches). A container with `data-require-one="<message>"` needs at least one of its checkboxes ticked.
+
+**Server (`backend/forms.php`, live since 2026-12-14 at `https://marcel-juenemann.de/techforgood/backend/forms.php`):** one PHP file, no dependencies (PHP 7.4+), on Marcel's **goneo** web space. Sends with PHP's `mail()` (goneo requires `-f` with an existing goneo mailbox as sender). Settings are constants at the top (recipient, sender, allowed origins); no secrets. It **trusts the client** (decided 2026-12-14): it doesn't repeat each form's required fields, it only checks the spam trap, that a `form` name is there, length limits and email addresses. Setup and testing: `backend/README.md`.
 
 - One endpoint handles all forms (careers, build, funding, community, contact, resources), told apart by a hidden `form` field.
 - CORS: answer with `Access-Control-Allow-Origin` set to the site's origin (plus `http://localhost:4321` for local testing), not `*`.
 - Honeypot field (`website`), visually hidden, `tabindex="-1"`, `autocomplete="off"`. If it's filled in, answer as if it worked and drop the submission (the script already skips sending then).
-- Validate the required fields of each form on the server too, from the raw fields. Use `_body` as the email text, `_subject` as the subject (prefix and length-limit it) and `_reply_to` as Reply-To after checking it's a valid address. Send through SMTP, not bare `mail()`, so it doesn't land in spam.
-- Respond with JSON (`{"ok": true}` / `{"ok": false}` and a 4xx/5xx status). For a request without `Accept: application/json` (no JavaScript), build the email from the raw fields instead and redirect with 303 back to the page it came from (only if that's on the site's own origin).
+- Use `_body` as the email text, `_subject` as the subject (prefixed, length-limited, line breaks removed) and `_reply_to` as Reply-To after checking it's a valid address.
+- Respond with JSON (`{"ok": true}` / `{"ok": false}` and a 4xx/5xx status). For a request without `Accept: application/json` (no JavaScript), build the email from the raw fields instead and answer with a small "Thanks, your message was sent" page linking back to the form (only if the referring page is on the site's own origin). Changed from a 303 redirect: the page reloading with an empty form would look as if nothing happened.
 - Newsletter checkbox (`newsletter` field, Resources form so far): for now it just shows up in the email and Marcel signs the person up by hand. Later the PHP script could add them through the newsletter provider's API (double opt-in).
-- Keep the SMTP credentials and recipient address in server config outside the web root. Never commit secrets.
 - The Community form ("Join the community": mailing list and/or WhatsApp group) collects an email and/or a mobile number, and the Resources form can opt people into the newsletter. Keep only what's needed, and describe it in the privacy policy.
 
 ## Accessibility and performance
@@ -121,9 +122,8 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 
 - **Privacy policy page:** what each form collects (incl. phone numbers, and LinkedIn URLs on the Careers form if it asks), why, where it's sent (email, PHP host, newsletter provider), how long it's kept, how to ask for deletion, and that we use no tracking cookies. Required before any form goes live (UK GDPR).
 - **Legal info page:** who runs the site and how to contact them (Open Collective fiscal host details, if any), plus disclaimers for the resource directory (third-party links, "Checked by us" isn't an endorsement). Check whether an Impressum-style notice is needed if anyone involved is based in Germany.
-- Domain.
 - Newsletter provider (our own list, not Luma; see Decisions).
 - Build page: offer pay-what-you-can development publicly or "on request". (The homepage Build card no longer mentions it.)
-- Placeholders: Open Collective URL, LinkedIn URL, code of conduct, privacy policy, contact email, founding story, About page story, organisers, partner logos.
+- Placeholders: Open Collective URL, LinkedIn URL, code of conduct, privacy policy, contact email, founding story (homepage "Our story").
 - WhatsApp: the form (current plan) or an invite link that needs admin approval. The invite link avoids collecting phone numbers.
 - Logo refresh, possibly as an SVG.

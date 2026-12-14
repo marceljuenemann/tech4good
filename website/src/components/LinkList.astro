@@ -8,15 +8,18 @@ export interface LinkItem {
 
 interface Props {
   title: string;
+  /** Optional short line under the heading, e.g. who the list is best for. */
+  intro?: string;
   items: LinkItem[];
   headingSize?: 'md' | 'sm';
 }
 
-const { title, items, headingSize = 'md' } = Astro.props;
+const { title, intro, items, headingSize = 'md' } = Astro.props;
 ---
 
 <div class="link-list">
   <h2 class:list={[headingSize]}>{title}</h2>
+  {intro && <p class="list-intro">{intro}</p>}
   <ul>
     {
       items.map((item) => (
@@ -56,7 +59,13 @@ const { title, items, headingSize = 'md' } = Astro.props;
     font-size: 17px;
   }
 
-  p {
+  .list-intro {
+    margin: 0 0 4px;
+    font-size: 16px;
+    color: var(--body-soft);
+  }
+
+  li p {
     margin-top: 4px;
     color: var(--muted);
     font-size: 15px;

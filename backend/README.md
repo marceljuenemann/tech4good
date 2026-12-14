@@ -4,7 +4,7 @@
 
 ## What it does
 
-1. Answers with CORS headers for the origins in `ALLOWED_ORIGINS` (tech4good.london and `http://localhost:4321`), and refuses requests sent from other websites.
+1. Answers with CORS headers for the origins in `ALLOWED_ORIGINS` (techforgood.london and `http://localhost:4321`), and refuses requests sent from other websites.
 2. Checks the spam trap: if the hidden `website` field is filled in, it answers "ok" and drops the submission.
 3. Trusts the browser for the rest (it has already checked the required fields). It only checks that there's a `form` name, length limits and that email addresses are valid.
 4. Sends the email the site built (`_subject`, `_body`, `_reply_to`, see `website/src/lib/form-email.ts`) with our subject prefix and Reply-To set to the sender, so you can answer straight from your inbox. Without JavaScript it builds a simpler email from the raw field names.

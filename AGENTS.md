@@ -28,7 +28,7 @@ Commands (run in `website/`): `npm run dev` (local server), `npm run build` (out
 |---|---|
 | Rendering | Static multi-page site. No SPA and no client-side routing. Optional cross-document view transitions in CSS. |
 | Generator | **Astro**, outputting plain HTML. Ship JavaScript only where needed: hero carousel, header that shrinks on scroll, resource search. These are small standalone scripts, not framework islands. |
-| Hosting | **GitHub Pages**, built and deployed by **GitHub Actions**. Domain: **tech4good.london** (decided 2026-12-14). |
+| Hosting | **GitHub Pages**, built and deployed by **GitHub Actions**. Domain: **techforgood.london** (decided 2026-12-14). |
 | Scheduled rebuild | A GitHub Actions schedule (daily) rebuilds and redeploys with no commit, so the next-meetup card stays current. Also allow manual runs (`workflow_dispatch`). |
 | Resource data | **`London.md` (repo root) is the single source of truth**: plain Markdown, rendered as the resources page and easy to edit through GitHub pull requests. It stays in the root because it's linked from elsewhere on GitHub. Changed from a YAML plan (2026-12-09): a plain list reads better than cards, and Markdown keeps the flexibility (intros, callouts, nesting, inline HTML). |
 | Events | Next-meetup card generated **at build time from Luma's public iCal feed**. No Luma API (it needs a paid plan). |
@@ -91,7 +91,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
   - The feed has no URL field: the event link is taken from the description, the venue from the first part of `LOCATION`. No venue → shown as "Online".
 - **Resources page:** `London.md` rendered as one readable list with a contents navigation, no JavaScript. See "Resource data" above.
 - **Links:** in-site links to "How can we help?" go to `/#help`, not to the top of the homepage.
-- **Footer:** three link columns of three (Get involved, Explore, Support) and a bottom line "Website provided by HTTP 403 Limited · hello@tech4good.london" (`site.provider`, `site.contactEmail`); the company name links to the legal information on the Contact page (`/contact/#legal`: company name, number, registered office, email, and a disclaimer for third-party links). No © line: the community isn't a legal entity, so the company that runs the site is named instead (decided 2026-12-14).
+- **Footer:** three link columns of three (Get involved, Explore, Support) and a bottom line "Website provided by HTTP 403 Limited · hello@techforgood.london" (`site.provider`, `site.contactEmail`); the company name links to the legal information on the Contact page (`/contact/#legal`: company name, number, registered office, email, and a disclaimer for third-party links). No © line: the community isn't a legal entity, so the company that runs the site is named instead (decided 2026-12-14).
 
 ## Forms backend (`backend/forms.php`)
 

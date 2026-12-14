@@ -8,7 +8,7 @@ import { resourcesPlugin } from './src/lib/resources-markdown.mjs';
 const londonMd = decodeURIComponent(new URL('../London.md', import.meta.url).pathname);
 
 export default defineConfig({
-  site: 'https://tech4good.london',
+  site: 'https://techforgood.london',
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   markdown: { processor: satteri({ mdastPlugins: [resourcesPlugin] }) },

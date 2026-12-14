@@ -5,7 +5,7 @@ export const site = {
   shortName: 'Tech for Good',
   description:
     'Monthly meetups for developers, entrepreneurs, non-profits, funders and anyone building tech that makes life better. Volunteer-run, in London.',
-  contactEmail: 'hello@tech4good.london',
+  contactEmail: 'hello@techforgood.london',
   /**
    * The company that provides the website (the community itself isn't a legal entity). Named in the
    * footer; full details in the legal information on the Contact page (/contact/#legal).

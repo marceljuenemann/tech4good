@@ -30,8 +30,8 @@ const SENDER_NAME = 'Tech for Good website';
 
 /** Websites allowed to send forms (scheme + host, no trailing slash). */
 const ALLOWED_ORIGINS = [
-    'https://tech4good.london',
-    'https://www.tech4good.london',
+    'https://techforgood.london',
+    'https://www.techforgood.london',
     'http://localhost:4321', // npm run dev
 ];
 

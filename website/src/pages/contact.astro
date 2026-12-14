@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormShell from '../components/FormShell.astro';
+import { site, url } from '../config';
+---
+
+<BaseLayout title="Contact us" current="help"
+  description="Questions, ideas or offers of help? Get in touch with the volunteers behind Tech for Good Community London."
+>
+  <section class="contact band">
+    <div class="container split">
+      <div class="main copy">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <ol>
+            <li><a href={url('/#help')}>How can we help?</a></li>
+            <li aria-current="page">Contact us</li>
+          </ol>
+        </nav>
+        <h1>Contact us</h1>
+        <p class="lead">
+          Questions, ideas or offers of help: drop us a line, or email us at{' '}
+          <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+        </p>
+
+        <section id="legal" class="legal" aria-labelledby="legal-title">
+          <h2 id="legal-title">Legal information</h2>
+          <p>
+            Tech for Good Community London is a volunteer-run community, not a legal entity. This website is
+            provided by:
+          </p>
+          <address>
+            {site.provider.name}<br />
+            Registered in {site.provider.registeredIn}, company number {site.provider.companyNumber}<br />
+            Registered office: {site.provider.registeredOffice}<br />
+            Email: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </address>
+          <p>
+            Links to other websites, including those in our resource directory, are for information only. We
+            aren’t responsible for their content, and a resource marked as checked by us isn’t an endorsement.
+          </p>
+        </section>
+      </div>
+
+      <FormShell name="contact" label="Contact form" class="side">
+        <div class="field-grid">
+          <label class="field">Name<input class="input" type="text" name="name" autocomplete="name" required /></label>
+          <label class="field">Email<input class="input" type="email" name="email" autocomplete="email" required /></label>
+        </div>
+        <label class="field">Subject<input class="input" type="text" name="subject" required /></label>
+        <label class="field">
+          Message
+          <textarea class="input" name="message" rows="7" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg submit">Send message</button>
+      </FormShell>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    padding: 64px 0 96px;
+  }
+
+  .copy {
+    flex-basis: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .crumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .crumbs li + li::before {
+    content: '/';
+    margin-right: 6px;
+  }
+
+  h1 {
+    font-size: 52px;
+    line-height: 1.08;
+  }
+
+  .lead {
+    line-height: 1.6;
+  }
+
+  .legal {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--body-soft);
+    scroll-margin-top: 110px;
+  }
+
+  .legal h2 {
+    font-size: 22px;
+    color: var(--ink);
+  }
+
+  .legal address {
+    font-style: normal;
+  }
+
+  .contact :global(.side) {
+    flex-basis: 520px;
+  }
+
+  .submit {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 760px) {
+    .contact {
+      padding: 40px 0 64px;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+  }
+</style>

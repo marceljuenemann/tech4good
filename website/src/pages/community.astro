@@ -1,0 +1,337 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import FormShell from '../components/FormShell.astro';
+import { getHeadings } from '../../../London.md';
+import { links, url } from '../config';
+
+type Item = { name: string; url: string; description: string };
+type Group = { title: string; items: Item[]; more: { label: string; href: string } };
+
+// Links into the resources page by London.md heading, so a renamed heading fails the build.
+const headings = getHeadings();
+function resourcesLink(heading: string): string {
+  const h = headings.find((h) => h.text === heading);
+  if (!h) throw new Error(`community.astro: no heading "${heading}" in London.md`);
+  return url(`/resources/#${h.slug}`);
+}
+
+// TODO: pick these from London.md by name (see AGENTS.md).
+const groups: Group[] = [
+  {
+    title: 'Other communities',
+    items: [
+      { name: 'Good Tech', url: 'https://www.goodtech.ventures/', description: 'Community for early-stage tech-for-good startups.' },
+      { name: 'Effective Altruism', url: 'https://london-ea-community-map.netlify.app/', description: 'London groups, events and coworking — start with the community map.' },
+      { name: 'Impact Connect', url: 'https://impactconnect.compassio.co/', description: 'Monthly one-to-one matching for impact professionals.' },
+      { name: 'Colorintech', url: 'https://www.colorintech.org/', description: 'London nonprofit for ethnic minority tech talent.' },
+    ],
+    more: { label: 'More communities', href: resourcesLink('Communities') },
+  },
+  {
+    title: 'By cause',
+    items: [
+      { name: 'AI Safety', url: resourcesLink('Responsible AI & AI Safety'), description: 'LIaiSE, LISA, BlueDot Impact and more.' },
+      { name: 'ClimateTech', url: resourcesLink('ClimateTech'), description: 'ClimateAction.tech, Work on Climate and more.' },
+      { name: 'HealthTech', url: resourcesLink('HealthTech'), description: 'DigitalHealth.London, One HealthTech and more.' },
+      { name: 'FemTech', url: resourcesLink('FemTech'), description: 'FemTech Lab, Women of Wearables and more.' },
+    ],
+    more: { label: 'More causes', href: resourcesLink('Causes') },
+  },
+  {
+    title: 'Spaces',
+    items: [
+      { name: 'Newspeak House', url: 'https://newspeak.house/', description: 'Residential college for civic technologists, with lots of events.' },
+      { name: 'Impact Hub London', url: 'https://london.impacthub.net/', description: 'Coworking in Euston for social enterprises.' },
+      { name: 'The Conduit', url: 'https://www.theconduit.com/', description: 'Members’ club for changemakers in central London.' },
+      { name: 'Impact First', url: 'https://www.impactfirst.org.uk/', description: 'Shared workspace and events for high-impact projects.' },
+    ],
+    more: { label: 'More spaces', href: resourcesLink('Spaces') },
+  },
+];
+---
+
+<BaseLayout title="Join the community" current="community"
+  description="Come to a monthly meetup, join our mailing list or WhatsApp group, and find other tech-for-good communities, causes and spaces across London."
+>
+  <PageIntro title="Join the community" crumb="Community">
+    Come to a monthly meetup, stay in touch by email or WhatsApp, or explore other communities, causes and
+    spaces across London.
+  </PageIntro>
+
+  <section class="join">
+    <div class="container join-row">
+      <div class="meetup on-navy">
+        <h2>Come to a meetup</h2>
+        <p>We meet in person every month in London. It’s the easiest way to meet people — just turn up.</p>
+        <a href={links.luma} class="btn btn-yellow btn-lg">See events on Luma</a>
+      </div>
+
+      <FormShell
+        name="community"
+        labelledby="join-title"
+        class="join-form"
+        sentText="We’ll add you shortly."
+      >
+        <h2 id="join-title">Join the community</h2>
+
+        <div class="options" data-require-one="Choose the mailing list, the WhatsApp group or both.">
+          <div class="option">
+            <label class="switch">
+              <input type="checkbox" role="switch" name="newsletter" data-require="email" data-reveal />
+              <span>Join the mailing list</span>
+            </label>
+            <label class="field">Email<input class="input" type="email" name="email" autocomplete="email" /></label>
+          </div>
+          <div class="option">
+            <label class="switch">
+              <input type="checkbox" role="switch" name="whatsapp" data-require="phone" data-reveal />
+              <span>Join the WhatsApp group</span>
+            </label>
+            <label class="field">
+              Mobile number
+              <input class="input" type="tel" name="phone" autocomplete="tel" placeholder="+44 7…" />
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg submit">Join</button>
+      </FormShell>
+    </div>
+  </section>
+
+  <section class="others" aria-labelledby="others-title">
+    <div class="container stack">
+      <div class="heading">
+        <h2 id="others-title">More in London</h2>
+        <p class="lead">
+          A starting point — the full list is in the <a href={url('/resources/')}>resources directory</a>.
+        </p>
+      </div>
+      <div class="groups">
+        {
+          groups.map((group) => (
+            <div class="group">
+              <h3>{group.title}</h3>
+              <ul>
+                {group.items.map((item) => (
+                  <li>
+                    <a href={item.url}>{item.name}</a>
+                    <span>{item.description}</span>
+                  </li>
+                ))}
+              </ul>
+              <a class="more" href={group.more.href}>
+                {group.more.label} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .join {
+    padding: 64px 0 72px;
+  }
+
+  .join-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .meetup {
+    flex: 1 1 340px;
+    min-width: 0;
+    border-radius: var(--radius-panel);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .meetup h2 {
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--yellow);
+  }
+
+  .meetup p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--on-navy-muted);
+  }
+
+  .meetup .btn {
+    margin-top: 8px;
+    align-self: flex-start;
+  }
+
+  .join-row > :global(.join-form) {
+    flex: 2 1 560px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .option {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* On/off switch: a checkbox with role="switch", styled as a toggle. */
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .switch input {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    border-radius: var(--radius-pill);
+    background: var(--input-border);
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .switch input::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 1px 3px rgba(16, 32, 74, 0.3);
+    transition: transform 0.15s;
+  }
+
+  .switch input:checked {
+    background: var(--navy);
+  }
+
+  .switch input:checked::before {
+    transform: translateX(20px);
+  }
+
+  .switch input:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch input,
+    .switch input::before {
+      transition: none;
+    }
+  }
+
+  .option .field {
+    padding-left: 62px;
+    max-width: calc(62px + 380px);
+  }
+
+  .submit {
+    align-self: flex-start;
+  }
+
+  .others {
+    padding: 0 0 96px;
+  }
+
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .heading h2 {
+    font-size: 36px;
+  }
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .group {
+    background: var(--surface);
+    border-radius: var(--radius-card);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .group h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .group li {
+    display: flex;
+    flex-direction: column;
+    padding-top: 12px;
+  }
+
+  .group li a {
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .group .more {
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 15px;
+  }
+
+  .group span {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 760px) {
+    .meetup {
+      padding: 28px 24px;
+    }
+
+    .heading h2 {
+      font-size: 30px;
+    }
+
+    .group {
+      padding: 24px;
+    }
+  }
+</style>

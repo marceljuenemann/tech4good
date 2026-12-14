@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import LinkList from '../components/LinkList.astro';
+import FormShell from '../components/FormShell.astro';
+import { url } from '../config';
+
+// TODO: pick these from London.md by name (see AGENTS.md).
+const lists = [
+  {
+    title: 'Impact job boards',
+    items: [
+      { name: 'Escape the City', url: 'https://www.escapethecity.org/', description: 'Curated purpose-driven jobs, courses and events.' },
+      { name: '80,000 Hours', url: 'https://80000hours.org/', description: 'Career advice and a job board, with many AI safety roles.' },
+      { name: 'Probably Good', url: 'https://probablygood.org/', description: 'Big impact job board across causes, plus free one-to-one career advising.' },
+      { name: 'High Impact Professionals', url: 'https://www.highimpactprofessionals.org/', description: 'Accelerator, talent directory and job board for impact careers.' },
+      { name: 'Climatebase', url: 'https://climatebase.org/', description: 'Climate job board with many London roles.' },
+      { name: 'CharityJob', url: 'https://www.charityjob.co.uk/', description: 'The UK’s main charity job board, including digital, data and developer roles.' },
+    ],
+  },
+  {
+    title: 'Learn and switch',
+    items: [
+      { name: 'Work on Climate', url: 'https://workonclimate.org/', description: 'Community and resources for climate careers.' },
+      { name: 'Terra.do', url: 'https://terra.do/', description: 'Climate courses and a career community.' },
+      { name: 'BlueDot Impact', url: 'https://bluedot.org/', description: 'Free AI safety and governance courses.' },
+      { name: 'Successif', url: 'https://www.successif.org/', description: 'Free career support for mid-career professionals moving into AI safety.' },
+      { name: 'Founders and Coders', url: 'https://www.foundersandcoders.com/', description: 'Free peer-led coding bootcamp with a tech-for-good focus.' },
+      { name: 'CodeYourFuture', url: 'https://www.codeyourfuture.io/', description: 'Free coding training for refugees and low-income learners.' },
+      { name: 'Diversity in Tech', url: 'https://www.diversityintech.co.uk/', description: 'Career advice and inclusive employers in UK tech.' },
+    ],
+  },
+  {
+    title: 'Try it out first',
+    items: [
+      { name: 'Reach Volunteering', url: 'https://reachvolunteering.org.uk/', description: 'Skilled volunteering with charities, many roles in IT and data.' },
+      { name: 'Digital Boost', url: 'https://digitalboost.org.uk/', description: 'Mentor small charities and businesses on digital, a session at a time.' },
+      { name: 'For Good First Issue', url: 'https://forgoodfirstissue.github.com/', description: 'Social-good open-source projects looking for contributors.' },
+    ],
+  },
+];
+---
+
+<BaseLayout title="Careers in Tech for Good" current="help"
+  description="Where to find jobs, courses and volunteering in tech for good, and someone from our London community to talk it through with."
+>
+  <PageIntro title="Careers in Tech for Good" crumb="Careers">
+    Whether you’re moving into impact work, moving into tech, or just starting out — here’s where to
+    look, and someone to talk it through with.
+  </PageIntro>
+
+  <section class="body">
+    <div class="container split">
+      <div class="main lists">
+        {lists.map((list) => <LinkList title={list.title} items={list.items} />)}
+        <a href={url('/resources/')} class="more-link">See all resources →</a>
+      </div>
+
+      <FormShell
+        name="careers"
+        labelledby="advice-title"
+        class="side"
+        sharedWithVolunteers
+        sentText="We’ll look for someone in the community who can help, and get back to you by email."
+      >
+        <h2 id="advice-title">Get career advice</h2>
+        <p class="intro">
+          Tell us a bit about yourself and we’ll try to connect you with someone in the community who works in
+          impact tech.
+        </p>
+        <label class="field">Name<input class="input" type="text" name="name" autocomplete="name" required /></label>
+        <label class="field">Email<input class="input" type="email" name="email" autocomplete="email" required /></label>
+        <label class="field">
+          <span>LinkedIn profile <span class="optional">(optional)</span></span>
+          <input class="input" type="url" name="linkedin" placeholder="https://linkedin.com/in/…" />
+        </label>
+        <label class="field">
+          Where are you now?
+          <select class="input" name="situation">
+            <option>Working in tech, want more impact</option>
+            <option>Working in impact, want to move into tech</option>
+            <option>Studying or just starting out</option>
+            <option>Between roles or on a career break</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Which area interests you? <span class="optional">(optional)</span></span>
+          <input class="input" type="text" name="area" placeholder="e.g. climate, health, AI safety" />
+        </label>
+        <label class="field">
+          What would you like advice on?
+          <textarea class="input" name="message" rows="4" required></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg">Get career advice</button>
+      </FormShell>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .body {
+    padding: 64px 0 96px;
+  }
+
+  .lists {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .lists > :global(.link-list) {
+    width: 100%;
+  }
+</style>

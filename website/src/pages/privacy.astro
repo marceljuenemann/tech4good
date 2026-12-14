@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { links, site, url } from '../config';
+
+// Keep this page in step with what the site actually does: the forms (FormShell → backend/forms.php),
+// the newsletter, hosting and analytics. Update the date below whenever the content changes.
+const updated = '14 December 2026';
+const email = site.contactEmail;
+---
+
+<BaseLayout title="Privacy policy" description="What personal data the Tech for Good London website collects, why, and how to have it deleted.">
+  <PageIntro title="Privacy policy">
+    <p>The short version: we only collect what you send us, we use it to help you, and we never sell it or use it for advertising.</p>
+  </PageIntro>
+
+  <article class="container policy">
+    <p class="updated">Last updated: {updated}</p>
+
+    <h2>Who we are</h2>
+    <p>
+      {site.name} is a volunteer-run community. This website is provided by <strong>{site.provider.name}</strong>,
+      which is responsible for the personal data collected through it (the “data controller”). You’ll find its company
+      details on our <a href={url('/contact/#legal')}>contact page</a>. For anything about your data, email
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li>
+        <strong>Forms.</strong> When you send one of our forms, we receive what you typed in: usually your name, email
+        address and message, plus the details that form asks for (for example a LinkedIn profile on the
+        <a href={url('/careers/')}>careers</a> form, information about your organisation or venture on the
+        <a href={url('/build/')}>build</a> and <a href={url('/funding/')}>funding</a> forms, or a mobile number to join
+        our WhatsApp group). The form is delivered to us as an email.
+      </li>
+      <li>
+        <strong>Newsletter.</strong> If you sign up, we keep your email address on our mailing list.
+      </li>
+      <li>
+        <strong>Nothing else.</strong> We don’t use analytics, tracking cookies or advertising. Our fonts and images are
+        served from this website, not from third parties.
+      </li>
+    </ul>
+    <p>
+      Like every website, the servers that run ours record basic technical information (such as your IP address and
+      browser) in short-lived logs to keep the service running and secure. We don’t use these logs to identify you.
+    </p>
+
+    <h2>How we use it</h2>
+    <ul>
+      <li>To reply to you and help with what you asked about.</li>
+      <li>
+        On the careers, build and funding forms, we may forward your details to volunteers in our community who can help.
+        We only share what they need for that.
+      </li>
+      <li>
+        To add you to our mailing list or WhatsApp group, if you asked us to. In the WhatsApp group, other members can
+        see your number, and WhatsApp’s own privacy policy applies.
+      </li>
+      <li>To send you our newsletter, if you signed up. Every email has an unsubscribe link.</li>
+    </ul>
+    <p>
+      We rely on your consent for the newsletter, mailing list and WhatsApp group (you can withdraw it at any time), and
+      on our legitimate interest in answering the messages you send us for everything else.
+    </p>
+
+    <h2>Who else handles it</h2>
+    <p>We use a few services to run the website and deliver your messages. They store or send data on our behalf only:</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> (GitHub, Inc., USA) hosts the website.</li>
+      <li><strong>goneo</strong> (Germany) runs the small script that turns your form into an email and sends it.</li>
+      <li>Our <strong>email provider</strong> stores the emails we receive.</li>
+      <li><strong>Mailchimp</strong> (Intuit Inc., USA) stores our mailing list and sends the newsletter.</li>
+    </ul>
+
+    <h2>How long we keep it</h2>
+    <p>
+      We keep form messages until you ask us to delete them. You stay on the mailing list or in the WhatsApp group until
+      you unsubscribe or leave.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>
+      You can ask us to show you the data we hold about you, correct it, or delete it, and you can object to how we use
+      it. Just email <a href={`mailto:${email}`}>{email}</a>. If you’re not happy with how we handle your data, you can
+      complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner’s Office</a>.
+    </p>
+
+    <h2>Other websites</h2>
+    <p>
+      We link to other websites, such as <a href={links.luma}>Luma</a> for our events,
+      <a href={links.openCollective}>Open Collective</a> for donations and the organisations in our
+      <a href={url('/resources/')}>resource list</a>. They have their own privacy policies.
+    </p>
+
+    <h2>Changes</h2>
+    <p>If we change how we handle your data, we’ll update this page and the date at the top.</p>
+  </article>
+</BaseLayout>
+
+<style>
+  .policy {
+    max-width: calc(760px + 2 * var(--gutter));
+    margin: 0 auto;
+    padding-top: 48px;
+    padding-bottom: 96px;
+    line-height: 1.65;
+    color: var(--body-soft);
+  }
+
+  .updated {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  h2 {
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin: 40px 0 12px;
+  }
+
+  p,
+  ul {
+    margin: 0 0 16px;
+  }
+
+  ul {
+    padding-left: 22px;
+  }
+
+  li + li {
+    margin-top: 8px;
+  }
+
+  strong {
+    color: var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    .policy {
+      padding-top: 32px;
+      padding-bottom: 64px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-top: 32px;
+    }
+  }
+</style>

@@ -11,6 +11,14 @@ Tech for Good resources, organizations and communities in London.
 Maintained by [Marcel Juenemann](https://www.linkedin.com/in/marcel-juenemann/). To suggest additions or edits, send a Pull Request or [message me](mailto:techforgood@marcel.world).
 
 <!--
+This file is also the resources page of the website (/resources/), rendered from here at build time.
+The "About this page" and "Table of Contents" sections are only for GitHub; the website skips them.
+
+Conventions:
+* `## Section` headings appear in the website's navigation; `### Group` headings under them too.
+* One resource per list item: `- 🟢 [**Name**](https://…) — Description`. The build fails if a resource has neither 🟢 nor 🟡.
+* Keep the Table of Contents in sync when adding or renaming headings.
+
 Criteria:
 * For the purpose of this page I'll define Tech for Good as building tech solutions (as opposed to just using existing tech) with primarily altruistic intentions (e.g. profit as a tool rather than the end goal). 
 * Prefer organizations / collections of resources. Avoid specific listing specific companies / startups
@@ -52,7 +60,7 @@ Criteria:
 
 - 🟢 [**Tech for Good Community**](https://luma.com/tech-for-good) — Monthly in-person meetups and WhatsApp group with 100+ members
 - 🟢 [**Good Tech**](https://www.goodtech.ventures/) — Community for early stage tech-for-good startups run by [Catch22](https://www.catch-22.org.uk/)
-- 🟢 **London Responsible Tech Breakfast Club** — Regular breakfast meetup on responsible tech and AI, organised by [Juhi Koré](https://www.linkedin.com/in/juhikore/) (reach out to join) and Adam Ingle
+- 🟢 **London Responsible Tech Breakfast Club** — Regular breakfast meetup on responsible tech and AI. Contact us for an intro
 - <details>
   <summary>No longer active groups</summary>
 
@@ -95,6 +103,7 @@ Resources focused on specific causes.
 - 🟢 [**LIaiSE**](https://liaiseai.xyz/) — London Interface for AI Safety; mentoring, events and reading lists for people moving into AI safety, plus helping researchers communicate with policymakers
 - 🟢 [**LISA**](https://www.safeai.org.uk/) — London Initiative for Safe AI; coworking and research hub for AI safety in Shoreditch
 - 🟡 [**BlueDot Impact**](https://bluedot.org/) — Free courses on AI safety and governance, based in London
+- 🟡 [**Successif**](https://www.successif.org/) — Free career support (workshops, mentoring, mock interviews, opportunity matching) for mid-career professionals moving into AI safety and governance
 - 🟡 [**AI Security Institute**](https://www.aisi.gov.uk/) — UK government body researching AI safety; hiring regularly
 - 🟡 [**Ada Lovelace Institute**](https://www.adalovelaceinstitute.org/) — Independent research institute on making data and AI work for people and society
 
@@ -180,6 +189,8 @@ Resources focused on specific causes.
 - 🟢 [**Escape the City**](https://www.escapethecity.org/) — Curated purposeful jobs, courses and events for professionals looking for more meaningful work
 - 🟢 [**80,000 Hours**](https://80000hours.org/) — Career advice and job board aligned with Effective Altruism; many AI safety roles
 - 🟢 [**High Impact Professionals**](https://www.highimpactprofessionals.org/) — Impact Accelerator Program, talent directory and job board for professionals moving into high-impact careers
+- 🟡 [**Probably Good**](https://probablygood.org/) — Impact-focused job board across cause areas (1,000+ roles, email alerts), career guides and free 1-on-1 advising
+- 🟡 [**CharityJob**](https://www.charityjob.co.uk/) — The UK's main job board for charities, social enterprises and the voluntary sector, including digital, data and developer roles
 
 ## Volunteering
 
@@ -195,6 +206,8 @@ Resources focused on specific causes.
 
 Not sure which legal structure fits your idea? Start with GOV.UK's [setting up a social enterprise](https://www.gov.uk/set-up-a-social-enterprise), which compares limited companies, CICs, co-operatives and charities.
 
+Raising from angel investors as a limited company? Most will expect [SEIS/EIS advance assurance](https://www.gov.uk/guidance/venture-capital-schemes-apply-for-advance-assurance) from HMRC, which gives them tax relief.
+
 ### Grants
 
 Best for: non-dilutive money at idea or pilot stage. Charities and CICs have the most options, but there are grants for limited companies too.
@@ -203,6 +216,8 @@ Best for: non-dilutive money at idea or pilot stage. Charities and CICs have the
 - 🟡 [**Funding Options for CICs**](https://www.cictools.co.uk/guides/cic-funding-grants) — Guide to grants and other funding sources for Community Interest Companies
 - 🟡 [**360Giving GrantNav**](https://grantnav.threesixtygiving.org/) — Searchable data on grants already awarded in the UK; useful for finding funders who back projects like yours
 - 🟡 [**Charity Excellence Funding Finder**](https://www.charityexcellence.co.uk/funding-finder-grants-directory/) — Free directory of UK grant funders for charities and community organisations
+- 🟡 [**School for Social Entrepreneurs**](https://www.the-sse.org/) — Learning programmes for social entrepreneurs, many with a grant attached (e.g. a London start-up programme with £4–7k set-up grants, supported by City Bridge Foundation)
+- 🟡 [**Innovate UK**](https://apply-for-innovation-funding.service.gov.uk/competition/search) — Government innovation grants for companies; the open Smart grants closed in 2025, so it's now mostly sector-specific competitions
 - 🟡 [**UnLtd**](https://www.unltd.org.uk/) — Grants, coaching and mentoring for individual social entrepreneurs, even at idea stage; no organisation needed
 - 🟡 [**EA Funds**](https://funds.effectivealtruism.org/) — Effective Altruism grant funds (Long-Term Future, EA Infrastructure, Animal Welfare) that accept applications from individuals and early-stage projects
 
@@ -212,6 +227,8 @@ Best for: founders who want a structured programme, or limited companies plannin
 
 - 🟢 [**Bethnal Green Ventures**](https://bethnalgreenventures.com/) — Early-stage tech for good investor; also runs regular [Tech for Good coffee](https://luma.com/bethnalgreenventures) events and a newsletter
 - 🟢 [**ImpactVC**](https://www.impactvc.co/) — Network for impact-focused venture capital; good starting point for finding impact VCs
+- 🟡 [**Zinc**](https://www.zinc.vc/) — London venture builder: a 12-month full-time programme to find co-founders and start a mission-driven company from scratch; currently focused on science for impact
+- 🟡 [**Ada Ventures**](https://www.adaventures.com/) — London pre-seed VC backing overlooked founders building businesses for a better future, roughly £250k–£1.5m
 - 🟡 [**Social Tech Trust**](https://socialtechtrust.org/) — Impact investor backing early-stage ventures that use tech to benefit people, communities and the planet
 - 🟡 [**Ambitious Impact**](https://www.charityentrepreneurship.com/) — London-based incubator that trains founders and provides seed funding to launch new high-impact charities; you're matched with a researched charity idea rather than bringing your own (formerly Charity Entrepreneurship)
 
@@ -240,7 +257,7 @@ Best for: ventures with a working solution that fits a challenge theme.
 
 ## Spaces
 
-> ℹ️ London has multiple spaces that focus on getting "changemakers" together, although none of these specialize in Tech for Good to my knowledge
+> ℹ️ London has multiple spaces that focus on getting "changemakers" together, although as far as we know none of them specialise in Tech for Good
 
 - 🟢 [**Impact Hub London**](https://london.impacthub.net/) — Coworking space in Euston with various programs for social enterprises
 - 🟢 [**The Conduit**](https://www.theconduit.com/) — Members' club in central London for a community of changemakers working towards a just and sustainable future

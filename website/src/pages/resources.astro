@@ -1,0 +1,469 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FormShell from '../components/FormShell.astro';
+import { Content, getHeadings } from '../../../London.md';
+import { links } from '../config';
+
+// The list itself is London.md in the repo root (also read directly on GitHub), rendered as-is (see src/lib/resources-markdown.mjs).
+// Its ## and ### headings become the contents navigation.
+type Section = { text: string; slug: string; groups: { text: string; slug: string }[] };
+const sections: Section[] = [];
+for (const h of getHeadings()) {
+  if (h.depth === 2) sections.push({ text: h.text, slug: h.slug, groups: [] });
+  else if (h.depth === 3) sections.at(-1)?.groups.push({ text: h.text, slug: h.slug });
+}
+---
+
+<BaseLayout
+  title="Resources"
+  current="resources"
+  description="A list of London tech-for-good communities, causes, job boards, funders and spaces."
+>
+  <section class="intro band">
+    <div class="container intro-inner">
+      <div class="title-copy">
+        <h1>Tech for Good in London</h1>
+        <p class="lead">
+          A list of communities, causes, job boards, funders and spaces. <span class="nowrap"><a href="#propose">Propose an edit</a>.</span>
+        </p>
+      </div>
+      <div class="key">
+        <p><span class="marker checked" aria-hidden="true"></span><span><strong>Checked by us:</strong> we know these first- or second-hand.</span></p>
+        <p><span class="marker" aria-hidden="true"></span><span>Other entries were suggested by AI.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="container directory">
+    <div class="sidebar">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title" class="toc-title">Contents</h2>
+        <ol>
+          {
+            sections.map((s) => (
+              <li>
+                <a href={`#${s.slug}`}>{s.text}</a>
+                {s.groups.length > 0 && (
+                  <ol>
+                    {s.groups.map((g) => (
+                      <li>
+                        <a href={`#${g.slug}`}>{g.text}</a>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+    </div>
+
+    <article class="list">
+      <Content />
+    </article>
+  </div>
+
+  <section id="propose" class="propose band">
+    <div class="container split">
+      <div class="main propose-copy">
+        <h2>Propose an edit</h2>
+        <p class="lead">Know a resource we’ve missed, or one that’s closed or moved? Tell us and we’ll update the list.</p>
+        <p class="muted">
+          Comfortable with GitHub? You can also <a href={links.resourcesSource}>open a pull request</a>.
+        </p>
+      </div>
+
+      <FormShell
+        name="resources"
+        label="Propose an edit to the directory"
+        class="side propose-form"
+        sentText="Your suggestion helps keep the list up to date. We’ll take a look."
+      >
+        <fieldset class="choices">
+          <legend>I’d like to…</legend>
+          <div class="chip-options">
+            <label class="chip-option"><input type="radio" name="kind" value="add" checked />Add a resource</label>
+            <label class="chip-option"><input type="radio" name="kind" value="update" />Update one</label>
+            <label class="chip-option"><input type="radio" name="kind" value="remove" />Remove one</label>
+          </div>
+        </fieldset>
+        <div class="field-grid">
+          <label class="field">Resource name<input class="input" type="text" name="resource" required /></label>
+          <label class="field">Website<input class="input" type="url" name="url" placeholder="https://" /></label>
+        </div>
+        <label class="field">
+          What should we know?
+          <textarea class="input" name="message" rows="4"></textarea>
+        </label>
+        <label class="field">
+          <span>Your email <span class="optional">(optional, if you’d like a reply)</span></span>
+          <input class="input" type="email" name="email" autocomplete="email" />
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="newsletter" data-require="email" />
+          <span>Sign me up for the newsletter too: news about meetups, resources and opportunities.</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg submit">Send suggestion</button>
+      </FormShell>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .intro-inner {
+    padding-top: 48px;
+    padding-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .title-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: 52px;
+    line-height: 1.08;
+  }
+
+  .title-copy .lead {
+    font-size: 20px;
+    max-width: 800px;
+  }
+
+  .title-copy .lead a {
+    font-weight: 600;
+  }
+
+  /* ---------- Contents + list ---------- */
+  .directory {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 760px);
+    gap: 64px;
+    padding-top: 48px;
+    padding-bottom: 80px;
+  }
+
+  /* Key + contents: sticky on desktop, scrolling on its own if taller than the screen. */
+  .sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+    align-self: start;
+    max-height: calc(100vh - var(--header-height) - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  .sidebar:hover {
+    scrollbar-color: var(--input-border) transparent;
+  }
+
+  .toc {
+    font-size: 15px;
+  }
+
+  .toc-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .toc > ol > li + li {
+    margin-top: 10px;
+  }
+
+  .toc > ol > li > a {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .toc ol ol {
+    margin: 6px 0 0;
+    padding-left: 12px;
+    border-left: 2px solid var(--line);
+  }
+
+  .toc ol ol li + li {
+    margin-top: 4px;
+  }
+
+  .toc ol ol a {
+    color: var(--muted);
+  }
+
+  .toc a {
+    text-decoration: none;
+  }
+
+  /* What the tick and dot mean, in the intro band. */
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .key p {
+    display: flex;
+    gap: 10px;
+  }
+
+  .key .marker {
+    margin-top: 1px;
+  }
+
+  .toc a:hover {
+    color: var(--link);
+    text-decoration: underline;
+  }
+
+  /* Rendered Markdown: :global() because Astro doesn't scope-tag it. */
+  .list :global(h2) {
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 64px 0 16px;
+  }
+
+  /* Short yellow bar under each section heading, like the current page in the header nav. */
+  .list :global(h2)::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 4px;
+    margin-top: 12px;
+    border-radius: 2px;
+    background: var(--yellow);
+  }
+
+  .list :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .list :global(h3) {
+    font-size: 21px;
+    margin: 32px 0 8px;
+  }
+
+  .list :global(:is(h2, h3)) {
+    scroll-margin-top: calc(var(--header-height) + 16px);
+  }
+
+  .list :global(p) {
+    color: var(--body-soft);
+    line-height: 1.6;
+    margin: 8px 0;
+  }
+
+  .list :global(blockquote) {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: var(--soft-yellow);
+    border: 1px solid var(--soft-yellow-border);
+    border-radius: var(--radius-input);
+  }
+
+  .list :global(blockquote p) {
+    margin: 0;
+  }
+
+  .list :global(ul) {
+    list-style: none;
+    margin: 12px 0;
+    padding: 0;
+  }
+
+  .list :global(li) {
+    line-height: 1.6;
+    color: var(--body-soft);
+  }
+
+  .list :global(li + li) {
+    margin-top: 10px;
+  }
+
+  /* Each resource: a bullet column (see src/lib/resources-markdown.mjs), then the text.
+     Green tick if checked by us, grey dot if not. */
+  .list :global(li.res) {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .key .marker,
+  .list :global(.marker) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, var(--input-border) 0 3px, transparent 3.5px);
+  }
+
+  .list :global(.marker) {
+    position: absolute;
+    left: 0;
+    top: 3px;
+  }
+
+  .key .marker.checked,
+  .list :global(.marker.checked) {
+    border-radius: 50%;
+    background: var(--verified-bg)
+      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%231d5b33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>')
+      center / 12px no-repeat;
+  }
+
+  .list :global(li.res > p) {
+    margin: 0;
+  }
+
+  .list :global(li.res > ul) {
+    margin-top: 8px;
+  }
+
+  .list :global(li a strong) {
+    color: var(--link);
+  }
+
+  .list :global(li > strong:first-child),
+  .list :global(li > p > strong:first-of-type) {
+    color: var(--ink);
+  }
+
+  .list :global(details) {
+    margin-top: 4px;
+  }
+
+  .list :global(summary) {
+    cursor: pointer;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 10px 0;
+  }
+
+  .list :global(details ul) {
+    margin-top: 4px;
+  }
+
+  /* ---------- Propose ---------- */
+  .propose {
+    padding: 80px 0;
+    scroll-margin-top: 70px;
+  }
+
+  .propose-copy {
+    flex-basis: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .propose-copy h2 {
+    font-size: 38px;
+    line-height: 1.12;
+  }
+
+  .propose-copy .lead {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .propose-copy .muted {
+    line-height: 1.6;
+  }
+
+  .propose-copy a {
+    font-weight: 600;
+  }
+
+  .propose :global(.propose-form) {
+    flex-basis: 560px;
+    box-shadow: none;
+  }
+
+  .submit {
+    align-self: flex-start;
+  }
+
+  @media (max-width: 900px) {
+    .directory {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding-top: 28px;
+    }
+
+    /* On small screens: just the main sections, as a wrapping row of links. */
+    .sidebar {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
+    }
+
+    .toc ol ol {
+      display: none;
+    }
+
+    .toc > ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .toc > ol > li + li {
+      margin-top: 0;
+    }
+
+    .toc > ol > li > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--white);
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    h1 {
+      font-size: 38px;
+    }
+
+    .title-copy .lead {
+      font-size: 18px;
+    }
+
+    .list :global(h2) {
+      font-size: 28px;
+    }
+
+    .propose {
+      padding: 56px 0;
+    }
+
+    .propose-copy h2 {
+      font-size: 32px;
+    }
+  }
+</style>

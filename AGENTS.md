@@ -99,7 +99,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 - `src/lib/form-email.ts` builds this email from a form in the browser (`formatFormEmail`).
 - **Sending (`FormShell` script):** on submit (after the browser's own validation) it POSTs all fields plus `_subject`, `_body` and `_reply_to` (the formatted email) to `formEndpoint` with `fetch`, form-encoded with only an `Accept: application/json` header, so it's a "simple" cross-origin request with no preflight. While sending, the button reads "Sending…". On success the form's contents are replaced by "Thanks, <first name>!" plus the form's `sentText` prop, and focus moves there. On failure an error box appears under the button and the answers stay filled in.
 - **Dummy mode (now):** while `formEndpoint` in `config.ts` is a `#todo` placeholder, nothing is sent: the email is printed to the browser console and the "sent" message appears after a short delay.
-- A checkbox with `data-require="<field>"` makes that field required while ticked (the newsletter checkbox requires the email).
+- A checkbox with `data-require="<field>"` makes that field required while ticked (the newsletter checkbox requires the email). With `data-reveal` too, the field is hidden and not sent while unticked (the Community page's mailing-list and WhatsApp switches). A container with `data-require-one="<message>"` needs at least one of its checkboxes ticked.
 
 - One endpoint handles all forms (careers, build, funding, community, contact, resources), told apart by a hidden `form` field.
 - CORS: answer with `Access-Control-Allow-Origin` set to the site's origin (plus `http://localhost:4321` for local testing), not `*`.
@@ -108,7 +108,7 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 - Respond with JSON (`{"ok": true}` / `{"ok": false}` and a 4xx/5xx status). For a request without `Accept: application/json` (no JavaScript), build the email from the raw fields instead and redirect with 303 back to the page it came from (only if that's on the site's own origin).
 - Newsletter checkbox (`newsletter` field, Resources form so far): for now it just shows up in the email and Marcel signs the person up by hand. Later the PHP script could add them through the newsletter provider's API (double opt-in).
 - Keep the SMTP credentials and recipient address in server config outside the web root. Never commit secrets.
-- The Community form collects phone numbers and LinkedIn URLs, and the Resources form can opt people into the newsletter. Keep only what's needed, and describe it in the privacy policy.
+- The Community form ("Join the community": mailing list and/or WhatsApp group) collects an email and/or a mobile number, and the Resources form can opt people into the newsletter. Keep only what's needed, and describe it in the privacy policy.
 
 ## Accessibility and performance
 
@@ -119,12 +119,11 @@ These come from the design; details are in `DESIGN_BRIEF.md`.
 
 ## Still open
 
-- **Privacy policy page:** what each form collects (incl. phone numbers and LinkedIn URLs), why, where it's sent (email, PHP host, newsletter provider), how long it's kept, how to ask for deletion, and that we use no tracking cookies. Required before any form goes live (UK GDPR).
+- **Privacy policy page:** what each form collects (incl. phone numbers, and LinkedIn URLs on the Careers form if it asks), why, where it's sent (email, PHP host, newsletter provider), how long it's kept, how to ask for deletion, and that we use no tracking cookies. Required before any form goes live (UK GDPR).
 - **Legal info page:** who runs the site and how to contact them (Open Collective fiscal host details, if any), plus disclaimers for the resource directory (third-party links, "Checked by us" isn't an endorsement). Check whether an Impressum-style notice is needed if anyone involved is based in Germany.
 - Domain.
 - Newsletter provider (our own list, not Luma; see Decisions).
 - Build page: offer pay-what-you-can development publicly or "on request". (The homepage Build card no longer mentions it.)
-- Contact form "Offer to help" option. Current recommendation: keep it, because coaching and investor intros depend on volunteers.
 - Placeholders: Open Collective URL, LinkedIn URL, code of conduct, privacy policy, contact email, founding story, About page story, organisers, partner logos.
 - WhatsApp: the form (current plan) or an invite link that needs admin approval. The invite link avoids collecting phone numbers.
 - Logo refresh, possibly as an SVG.

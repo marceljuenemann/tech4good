@@ -109,7 +109,7 @@ The original files are in the design export (or ask Marcel for the originals). O
   - **Build:** name, email, organisation, type (select), stage (select), budget (select), needs (checkbox chips: Advice, Design, Website or app, Data or AI, Not sure yet), problem description.
   - **Funding** (investor intro): name, email, venture name + website, stage (select), what they're looking for.
   - **Community** (WhatsApp join): name, mobile number, LinkedIn URL, what brings them (optional), consent checkbox linking to the code of conduct.
-  - **Contact:** name, email, reason (select), message.
+  - **Contact:** name, email, subject, message.
   - **Resources:** see "Propose an edit" above.
 
 ### Footer (all pages)
@@ -144,5 +144,4 @@ The original files are in the design export (or ask Marcel for the originals). O
 - **Stack:** suggest a static site generator (e.g. Astro or Eleventy) so `London.md` can be parsed at build time; host on GitHub Pages, Netlify or Vercel.
 - **Domain.**
 - **Build page:** decide whether to offer pay-what-you-can development publicly or "on request".
-- **Contact form:** it still has an "Offer to help" option. Keep it or remove it (offers of help are mainly handled within the community).
 - **Logo:** may be refreshed later. Keep logo usage in one component so it's easy to swap.

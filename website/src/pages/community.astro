@@ -2,88 +2,99 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import FormShell from '../components/FormShell.astro';
+import { getHeadings } from '../../../London.md';
 import { links, url } from '../config';
 
+type Item = { name: string; url: string; description: string };
+type Group = { title: string; items: Item[]; more: { label: string; href: string } };
+
+// Links into the resources page by London.md heading, so a renamed heading fails the build.
+const headings = getHeadings();
+function resourcesLink(heading: string): string {
+  const h = headings.find((h) => h.text === heading);
+  if (!h) throw new Error(`community.astro: no heading "${heading}" in London.md`);
+  return url(`/resources/#${h.slug}`);
+}
+
 // TODO: pick these from London.md by name (see AGENTS.md).
-const groups = [
+const groups: Group[] = [
   {
-    title: 'Tech for good & impact',
+    title: 'Other communities',
     items: [
       { name: 'Good Tech', url: 'https://www.goodtech.ventures/', description: 'Community for early-stage tech-for-good startups.' },
+      { name: 'Effective Altruism', url: 'https://london-ea-community-map.netlify.app/', description: 'London groups, events and coworking — start with the community map.' },
       { name: 'Impact Connect', url: 'https://impactconnect.compassio.co/', description: 'Monthly one-to-one matching for impact professionals.' },
-      { name: 'London EA Entrypoints', url: 'https://london-ea-community-map.netlify.app/', description: 'Directory of London effective altruism groups.' },
-      { name: 'Newspeak House', url: 'https://newspeak.house/', description: 'Residential college for civic technologists.' },
-    ],
-  },
-  {
-    title: 'Diversity & inclusion',
-    items: [
-      { name: 'Women in Data', url: 'https://www.womenindata.co.uk/', description: 'UK community for women in data and AI.' },
       { name: 'Colorintech', url: 'https://www.colorintech.org/', description: 'London nonprofit for ethnic minority tech talent.' },
-      { name: 'Coding Black Females', url: 'https://codingblackfemales.com/', description: 'UK community for Black women in tech.' },
-      { name: 'Out in Tech', url: 'https://outintech.com/', description: 'Global LGBTQ+ tech community.' },
     ],
+    more: { label: 'More communities', href: resourcesLink('Communities') },
   },
   {
     title: 'By cause',
     items: [
-      { name: 'LIaiSE', url: 'https://liaiseai.xyz/', description: 'AI safety — mentoring and events for newcomers.' },
-      { name: 'ClimateAction.tech', url: 'https://climateaction.tech/', description: 'Climate — tech workers taking action.' },
-      { name: 'One HealthTech', url: 'https://www.onehealthtech.com/', description: 'Health — diversity in health innovation.' },
-      { name: 'TechSoup Connect', url: 'https://events.techsoup.org/techsoup-connect-england-chapter/', description: 'Charities — volunteer-run nonprofit tech meetups.' },
+      { name: 'AI Safety', url: resourcesLink('Responsible AI & AI Safety'), description: 'LIaiSE, LISA, BlueDot Impact and more.' },
+      { name: 'ClimateTech', url: resourcesLink('ClimateTech'), description: 'ClimateAction.tech, Work on Climate and more.' },
+      { name: 'HealthTech', url: resourcesLink('HealthTech'), description: 'DigitalHealth.London, One HealthTech and more.' },
+      { name: 'FemTech', url: resourcesLink('FemTech'), description: 'FemTech Lab, Women of Wearables and more.' },
     ],
+    more: { label: 'More causes', href: resourcesLink('Causes') },
+  },
+  {
+    title: 'Spaces',
+    items: [
+      { name: 'Newspeak House', url: 'https://newspeak.house/', description: 'Residential college for civic technologists, with lots of events.' },
+      { name: 'Impact Hub London', url: 'https://london.impacthub.net/', description: 'Coworking in Euston for social enterprises.' },
+      { name: 'The Conduit', url: 'https://www.theconduit.com/', description: 'Members’ club for changemakers in central London.' },
+      { name: 'Impact First', url: 'https://www.impactfirst.org.uk/', description: 'Shared workspace and events for high-impact projects.' },
+    ],
+    more: { label: 'More spaces', href: resourcesLink('Spaces') },
   },
 ];
 ---
 
-<BaseLayout title="Find your people" current="community">
-  <PageIntro title="Find your people" crumb="Community">
-    Come to a monthly meetup, join our WhatsApp group, or explore the other communities across London
-    working on the causes you care about.
+<BaseLayout title="Join the community" current="community">
+  <PageIntro title="Join the community" crumb="Community">
+    Come to a monthly meetup, stay in touch by email or WhatsApp, or explore other communities, causes and
+    spaces across London.
   </PageIntro>
 
   <section class="join">
     <div class="container join-row">
       <div class="meetup on-navy">
         <h2>Come to a meetup</h2>
-        <p>We meet in person every month somewhere in London. It’s the easiest way to meet people — just turn up.</p>
+        <p>We meet in person every month in London. It’s the easiest way to meet people — just turn up.</p>
         <a href={links.luma} class="btn btn-yellow btn-lg">See events on Luma</a>
       </div>
 
       <FormShell
         name="community"
-        labelledby="wa-title"
-        class="whatsapp"
-        sentText="We’ve got your request and will add you to the WhatsApp group."
+        labelledby="join-title"
+        class="join-form"
+        sentText="We’ll add you shortly."
       >
-        <h2 id="wa-title">Join the WhatsApp group</h2>
-        <p class="intro">
-          Leave your details and one of the organisers will add you. We check each request so the group
-          stays friendly and spam-free.
-        </p>
-        <div class="field-grid">
-          <label class="field">Name<input class="input" type="text" name="name" autocomplete="name" required /></label>
-          <label class="field">
-            Mobile number
-            <input class="input" type="tel" name="phone" autocomplete="tel" placeholder="+44 7…" required />
-          </label>
+        <h2 id="join-title">Join the community</h2>
+
+        <div class="options" data-require-one="Choose the mailing list, the WhatsApp group or both.">
+          <div class="option">
+            <label class="switch">
+              <input type="checkbox" role="switch" name="newsletter" data-require="email" data-reveal />
+              <span>Join the mailing list</span>
+            </label>
+            <label class="field">Email<input class="input" type="email" name="email" autocomplete="email" /></label>
+          </div>
+          <div class="option">
+            <label class="switch">
+              <input type="checkbox" role="switch" name="whatsapp" data-require="phone" data-reveal />
+              <span>Join the WhatsApp group</span>
+            </label>
+            <label class="field">
+              Mobile number
+              <input class="input" type="tel" name="phone" autocomplete="tel" placeholder="+44 7…" />
+            </label>
+          </div>
         </div>
-        <label class="field">
-          LinkedIn profile
-          <input class="input" type="url" name="linkedin" placeholder="https://linkedin.com/in/…" required />
-        </label>
-        <label class="field">
-          <span>What brings you here? <span class="optional">(optional)</span></span>
-          <textarea class="input" name="message" rows="3"></textarea>
-        </label>
-        <label class="consent">
-          <input type="checkbox" name="consent" required />
-          <span>
-            I’ve read the <a href={links.codeOfConduct}>code of conduct</a> and agree to my number being used
-            to add me to the group.
-          </span>
-        </label>
-        <button type="submit" class="btn btn-primary btn-lg submit">Request to join</button>
+
+        <p class="note">Our <a href={links.privacy}>privacy policy</a> applies.</p>
+        <button type="submit" class="btn btn-primary btn-lg submit">Join</button>
       </FormShell>
     </div>
   </section>
@@ -91,9 +102,9 @@ const groups = [
   <section class="others" aria-labelledby="others-title">
     <div class="container stack">
       <div class="heading">
-        <h2 id="others-title">Other communities we love</h2>
+        <h2 id="others-title">More in London</h2>
         <p class="lead">
-          A starting point — the full list is in the <a href={url('/resources/#communities')}>resources directory</a>.
+          A starting point — the full list is in the <a href={url('/resources/')}>resources directory</a>.
         </p>
       </div>
       <div class="groups">
@@ -109,6 +120,9 @@ const groups = [
                   </li>
                 ))}
               </ul>
+              <a class="more" href={group.more.href}>
+                {group.more.label} <span aria-hidden="true">→</span>
+              </a>
             </div>
           ))
         }
@@ -126,7 +140,7 @@ const groups = [
     display: flex;
     flex-wrap: wrap;
     gap: 32px;
-    align-items: stretch;
+    align-items: flex-start;
   }
 
   .meetup {
@@ -152,12 +166,86 @@ const groups = [
   }
 
   .meetup .btn {
-    margin-top: auto;
+    margin-top: 8px;
     align-self: flex-start;
   }
 
-  .join-row > :global(.whatsapp) {
+  .join-row > :global(.join-form) {
     flex: 2 1 560px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .option {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* On/off switch: a checkbox with role="switch", styled as a toggle. */
+  .switch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 44px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .switch input {
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    border-radius: var(--radius-pill);
+    background: var(--input-border);
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .switch input::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 1px 3px rgba(16, 32, 74, 0.3);
+    transition: transform 0.15s;
+  }
+
+  .switch input:checked {
+    background: var(--navy);
+  }
+
+  .switch input:checked::before {
+    transform: translateX(20px);
+  }
+
+  .switch input:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .switch input,
+    .switch input::before {
+      transition: none;
+    }
+  }
+
+  .option .field {
+    padding-left: 62px;
+    max-width: calc(62px + 380px);
   }
 
   .submit {
@@ -194,6 +282,8 @@ const groups = [
     background: var(--surface);
     border-radius: var(--radius-card);
     padding: 28px;
+    display: flex;
+    flex-direction: column;
   }
 
   .group h3 {
@@ -213,9 +303,15 @@ const groups = [
     padding-top: 12px;
   }
 
-  .group a {
+  .group li a {
     font-weight: 600;
     font-size: 16px;
+  }
+
+  .group .more {
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 15px;
   }
 
   .group span {

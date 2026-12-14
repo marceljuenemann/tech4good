@@ -78,12 +78,35 @@ const hasContactEmail = !site.contactEmail.startsWith('[');
     const sent = form.querySelector<HTMLElement>('.form-sent')!;
 
     // A checkbox with data-require="<field name>" makes that field required while it's ticked,
-    // e.g. the newsletter checkbox needs an email address.
+    // e.g. the newsletter checkbox needs an email address. With data-reveal as well, the field
+    // (its .field label) is only shown, and only sent, while the box is ticked.
     for (const box of form.querySelectorAll<HTMLInputElement>('input[type="checkbox"][data-require]')) {
       const target = form.elements.namedItem(box.dataset.require!) as HTMLInputElement | null;
       if (!target) continue;
-      const sync = () => (target.required = box.checked);
-      box.addEventListener('change', sync);
+      const reveal = box.hasAttribute('data-reveal');
+      const wrapper = target.closest<HTMLElement>('.field') ?? target;
+      const sync = () => {
+        target.required = box.checked;
+        if (reveal) {
+          target.disabled = !box.checked;
+          wrapper.hidden = !box.checked;
+        }
+      };
+      box.addEventListener('change', () => {
+        sync();
+        if (reveal && box.checked) target.focus();
+      });
+      sync();
+    }
+
+    // data-require-one on a container: at least one checkbox inside it must be ticked.
+    for (const group of form.querySelectorAll<HTMLElement>('[data-require-one]')) {
+      const boxes = Array.from(group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+      const sync = () => {
+        const message = boxes.some((b) => b.checked) ? '' : group.dataset.requireOne || 'Please choose at least one option.';
+        boxes[0]?.setCustomValidity(message);
+      };
+      for (const b of boxes) b.addEventListener('change', sync);
       sync();
     }
 
